@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tamil mode: UI and robot lines in Tanglish (Tamil in English letters), the original Kutty Bot voice. -->
+<resources>
+    <string name="app_name">Kutty Bot</string>
+
+    <string name="back">Pinnaadi</string>
+    <string name="next">Next</string>
+    <string name="save">Save</string>
+    <string name="cancel">Vendaam</string>
+    <string name="close">Moodu</string>
+    <string name="delete">Azhi</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="stop_big">STOP</string>
+    <string name="off">Off</string>
+    <string name="show">Kaattu</string>
+    <string name="hide">Maraichu</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="balance">Balance</string>
+    <string name="stand_up">Ezhundhiru</string>
+    <string name="perm_denied">Idhukku permission venum. Phone-oda app settings-la allow pannunga.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_talk">Pesu</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_face">Face</string>
+
+    <string name="state_ready">Ready</string>
+    <string name="state_balancing">Balancing</string>
+    <string name="state_fallen">Vizhundhuttu</string>
+    <string name="state_standing_up">Ezhundhukkudhu</string>
+    <string name="state_low_battery">Battery low</string>
+    <string name="state_needs_cal">Calibrate pannu</string>
+    <string name="conn_connected">Connected</string>
+    <string name="conn_searching">Thedren…</string>
+    <string name="conn_connecting">Connecting…</string>
+    <string name="conn_locked">Owner code venum</string>
+    <string name="conn_tap">Tap: connect</string>
+
+    <string name="face_hint">Tap panni pesu · Amuthi pidi = menu</string>
+    <string name="face_desc">Robot face. Tap panna pesalaam, amuthi pidicha menu varum.</string>
+
+    <string name="home_hello">Vanakkam!</string>
+    <string name="home_ready">%1$s ready-ah irukku</string>
+    <string name="home_not_connected">%1$s connect aagala</string>
+    <string name="home_ai_apps">AI APPS OPEN PANNU</string>
+    <string name="legacy_fw_title">PAZHAYA FIRMWARE</string>
+    <string name="legacy_fw_body">Indha robot-la firmware 1.x irukku: owner code illa, wireless update illa. Oru thadavai USB vazhiya firmware 2 podunga (README paarunga). Apram update ellaam app-laye varum.</string>
+
+    <string name="drive_title">Drive</string>
+    <string name="drive_sub">Ottu, tricks</string>
+    <string name="drive_tilt">TILT</string>
+    <string name="drive_motor">MOTOR</string>
+    <string name="drive_stick_desc">Joystick. Izhuthu robot-a ottunga.</string>
+    <string name="speed_slow">Mella</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Fast</string>
+    <string name="trick_btn_spin">Suthu</string>
+    <string name="trick_btn_dance">Dance</string>
+    <string name="trick_btn_nod">Thalai</string>
+    <string name="trick_btn_wiggle">Neli</string>
+
+    <string name="talk_title">Pesu</string>
+    <string name="talk_sub">Tamil / English</string>
+    <string name="talk_listening">KEKKUREN…</string>
+    <string name="talk_thinking">YOSIKKIREN…</string>
+    <string name="talk_tap_mic">MIC-A AMUTHU</string>
+    <string name="talk_no_mic_service">SPEECH SERVICE ILLA: KEEZHA TYPE PANNU</string>
+    <string name="talk_ai_badge">AI</string>
+    <string name="talk_ai_key_hint">Settings-la AI key pottaa %1$s-ae pesum</string>
+    <string name="talk_examples">Try: \"munnadi po\", \"dance aadu\", \"oru joke sollu\", \"Claude open pannu\", \"10 minute timer\"</string>
+    <string name="talk_type_hint">Type pannu…</string>
+    <string name="talk_mic">Pesu (mic)</string>
+
+    <string name="games_title">Games</string>
+    <string name="games_sub">Dance, peekaboo</string>
+    <string name="games_mood">%1$s MOOD</string>
+    <string name="mood_happy">Happy</string>
+    <string name="mood_love">Love</string>
+    <string name="mood_sleepy">Thookam</string>
+    <string name="mood_angry">Kobam</string>
+    <string name="mood_normal">Normal</string>
+    <string name="games_follow">Follow me</string>
+    <string name="games_follow_on">Follow: ON</string>
+    <string name="games_follow_sub">Un face-a paathu thirumbum</string>
+    <string name="games_party">Dance party</string>
+    <string name="games_party_on">Party: ON</string>
+    <string name="games_party_sub">Paattu beat-ku aadum</string>
+    <string name="games_peekaboo">Peekaboo</string>
+    <string name="games_peekaboo_on">Peekaboo: ON</string>
+    <string name="games_peekaboo_sub">Face maraichaa thedum</string>
+    <string name="simon_title">Simon says</string>
+    <string name="simon_sub">Move-a copy pannu</string>
+    <string name="simon_watch">Paaru…</string>
+    <string name="simon_level">Level %1$d: %2$d/%3$d</string>
+    <string name="simon_stop">Stop</string>
+    <string name="move_forward">Munnadi</string>
+    <string name="move_back">Pinnadi</string>
+    <string name="move_left">Left</string>
+    <string name="move_right">Right</string>
+    <string name="privacy_camera_note">Camera indha games-kum Vanakkam-kum mattum dhaan. Face-a phone-laye kandupidikkum; video save-um aagaadhu, engeyum pogaadhu.</string>
+
+    <string name="agent_title">Desk agent</string>
+    <string name="agent_sub">Reminder, timer</string>
+    <string name="agent_timer_label">FOCUS TIMER</string>
+    <string name="agent_timer_sub">Mudinjaa %1$s dance aadum</string>
+    <string name="agent_minutes">%1$d min</string>
+    <string name="agent_greet_label">DESK VANAKKAM</string>
+    <string name="agent_greet">Naan desk-ku vandhaa \"Vanakkam\" sollu (camera use aagum)</string>
+    <string name="agent_exact_title">REMINDER CORRECT TIME-KU</string>
+    <string name="agent_exact_body">Reminder konjam late-ah varalaam. \"Alarms &amp; reminders\" allow pannina correct time-ku adikkum.</string>
+    <string name="agent_exact_allow">Allow pannu</string>
+    <string name="agent_today">INNAIKKU</string>
+    <string name="agent_no_reminders">Innum reminder illa.</string>
+    <string name="agent_new_reminder">Puthu reminder…</string>
+    <string name="agent_done_desc">Mudinjadhu: %1$s</string>
+
+    <string name="code_title">Code</string>
+    <string name="code_sub">Block vechu program pannu</string>
+    <string name="code_palette">BLOCK-A TAP PANNI SERU</string>
+    <string name="code_program">PROGRAM (%1$d/%2$d)</string>
+    <string name="code_empty">Kaali-ah irukku. Mela irundhu block serunga.</string>
+    <string name="code_repeat">Program-a rendu thadavai odu</string>
+    <string name="code_run">Odu</string>
+    <string name="code_clear">Clear</string>
+    <string name="code_move_up">Mela</string>
+    <string name="code_move_down">Keezha</string>
+    <string name="code_say_default">Vanakkam!</string>
+    <string name="code_tip">Tip: block serunga, order-ah vechu Odu amuthunga. Robot onnu onna pannum.</string>
+    <string name="block_forward">Munnadi</string>
+    <string name="block_back">Pinnadi</string>
+    <string name="block_left">Left</string>
+    <string name="block_right">Right</string>
+    <string name="block_spin">Suthu</string>
+    <string name="block_dance">Dance</string>
+    <string name="block_nod">Thalai</string>
+    <string name="block_wiggle">Neli</string>
+    <string name="block_happy">Happy</string>
+    <string name="block_love">Love</string>
+    <string name="block_sleepy">Thookam</string>
+    <string name="block_wait">1 s wait</string>
+    <string name="block_say">Sollu</string>
+
+    <string name="picker_title">Unga robot-a choose pannunga</string>
+    <string name="picker_body">Robot-a on pannunga. Ovvoru robot-kum thani per irukku, udhaaranam KuttyBot-A1F3.</string>
+    <string name="picker_searching">Pakkathula robot thedren…</string>
+    <string name="picker_searching_short">Thedren…</string>
+    <string name="picker_search_again">Thirumba thedu</string>
+    <string name="picker_none">Robot kidaikkala. On-ah irukka? Pakkathula irukka?</string>
+    <string name="picker_connected">Connected</string>
+    <string name="picker_signal">Signal %1$s</string>
+    <string name="owner_locked_title">Indha robot-ku owner irukkaanga</string>
+    <string name="owner_locked_body">Indha robot vera phone-oda robot. Andha phone-la irukkura owner code-a type pannunga (Settings › Owner code).</string>
+    <string name="owner_code_label">Owner code</string>
+    <string name="owner_unlock">Unlock</string>
+    <string name="owner_reset_help">Code marandhuteengala? Robot-a thalaikeezha (wheel mela) vechu on pannunga, 3 second asaiyaama vechirunga. Wheel oru thadavai thudikkum. Adutha connect aagura phone dhaan owner.</string>
+
+    <string name="wheel_title">WHEEL TEST</string>
+    <string name="wheel_help">Wheel munnadi suthanum. Pinnaadi suthuna adhoda Flip amuthunga.</string>
+    <string name="wheel_test_l">Test L</string>
+    <string name="wheel_flip_l">Flip L</string>
+    <string name="wheel_test_r">Test R</string>
+    <string name="wheel_flip_r">Flip R</string>
+    <string name="cal_title">CALIBRATION (ORU THADAVAI)</string>
+    <string name="cal_step1">1. Robot-a phone-oda nera (straight) pidinga, asaiyaama. Apram Next.</string>
+    <string name="cal_step2">2. Ippo mella 20° munnadi saayunga (phone screen pakkam), pidichu vechunga. Apram Next.</string>
+    <string name="cal_step3">3. Robot balance aagura point-la (kaila lesa-ah nikkura idam) pidinga. Apram Save.</string>
+    <string name="cal_done">Calibration mudinjadhu! Balance button-a amuthunga.</string>
+    <string name="cal_again">Thirumba</string>
+    <string name="cal_wait">Alakkuren…</string>
+    <string name="cal_auto_stand">Auto stand-up</string>
+    <string name="cal_skip_wait">Robot badhil sollalaiya? Tap panni continue pannunga.</string>
+    <string name="cal_reply_tilt_more">Innum konjam saayunga, apram thirumba Next.</string>
+    <string name="cal_reply_tilt_slower">Mella saayunga. Step 1-la irundhu thirumba start pannunga.</string>
+    <string name="cal_reply_fail">Robot sensor-a padikka mudiyala. MPU6050 wiring-a check pannunga.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_connection">ROBOT CONNECTION</string>
+    <string name="settings_conn_connected">%1$s connected: %2$s, battery %3$s V</string>
+    <string name="settings_conn_scanning">%1$s-a thedren…</string>
+    <string name="settings_conn_off">Connect aagala. Robot switch on-ah irukka? Bluetooth on-ah?</string>
+    <string name="settings_change_robot">Robot maathu</string>
+    <string name="settings_forget_robot">Robot-a maranthudu</string>
+    <string name="settings_owner_code">Owner code: %1$s</string>
+    <string name="settings_owner_code_help">Indha code robot ungaludhu-nu kaattum. Rendaavadhu phone-la type panna adhuvum same robot-a ottalaam. Oru neram-la oru phone dhaan connect aagum.</string>
+    <string name="settings_robot_reply">Robot: %1$s</string>
+    <string name="settings_advanced">Advanced settings</string>
+    <string name="settings_advanced_help">Balance tuning (PID) kaattum. Veetla senja robot aadunaalo vizhundhaalo mattum venum.</string>
+    <string name="tuning_title">BALANCE TUNING</string>
+    <string name="tuning_kp">Kp (angle)</string>
+    <string name="tuning_kd">Kd (gyro)</string>
+    <string name="tuning_ksp">Ksp (speed)</string>
+    <string name="tuning_isp">Isp (drift)</string>
+    <string name="tuning_send">Robot-ku anuppu</string>
+    <string name="tuning_default">Default</string>
+    <string name="tuning_help">Aadikitte irundhaa Kp kammi pannunga; mella vizhundhaa Kp kootunga.</string>
+    <string name="settings_firmware">ROBOT FIRMWARE</string>
+    <string name="settings_fw_robot">Robot firmware: %1$s</string>
+    <string name="settings_fw_update_bundled">%1$s-ku update pannu</string>
+    <string name="settings_fw_reinstall">%1$s thirumba podu</string>
+    <string name="settings_fw_pick">.bin file-la irundhu podu</string>
+    <string name="settings_fw_progress">Anupparen… %1$d%%</string>
+    <string name="settings_fw_help">Update-ku 2 nimisham aagum. Phone-a robot pakkathula vechu, robot-a on-la vechirunga. Fail aanaa robot pazhaya firmware-laye irukkum.</string>
+    <string name="settings_ai">AI BRAIN (OPTIONAL)</string>
+    <string name="settings_api_key">API key</string>
+    <string name="settings_model">Model (kaali-na default)</string>
+    <string name="settings_ai_cost">Key unga phone-la mattum encrypt panni save aagum. Use panna panna unga AI account-la charge aagum.</string>
+    <string name="settings_kids_mode">Kids mode (kuzhandhaigalukku yetha badhil)</string>
+    <string name="settings_ai_disclosure">AI-nu mark panna badhil AI model ezhudhinadhu, manushan illa.</string>
+    <string name="settings_robot">ROBOT</string>
+    <string name="settings_robot_name">Robot per</string>
+    <string name="settings_your_name">Unga per (optional)</string>
+    <string name="settings_eye_colour">Kann colour</string>
+    <string name="settings_face_area">Face area (pod-ku mela)</string>
+    <string name="settings_flip_follow">Follow me left/right maathu</string>
+    <string name="settings_language">LANGUAGE</string>
+    <string name="settings_privacy">PRIVACY</string>
+    <string name="privacy_summary">Face tracking indha phone-laye nadakkum; camera video veliya pogaadhu. Pesuradha phone-oda speech service text-ah maathum. Neenga key pottaa mattum dhaan chat AI company-ku pogum. AI key-um robot code-um indha phone-laye irukkum, backup aagaadhu.</string>
+    <string name="settings_share_crash">Kadaisi crash report share pannu</string>
+    <string name="settings_clear_crash">Crash report azhi</string>
+    <string name="settings_delete_all">En data ellaam azhi</string>
+    <string name="settings_about">KuttyBot %1$s</string>
+    <string name="delete_title">Ellaathaiyum azhikkalaama?</string>
+    <string name="delete_body">Settings, reminders, programs, AI key, robot code ellaam indha phone-la irundhu poidum, setup thirumba start aagum. Thirumba kondu vara mudiyaadhu.</string>
+
+    <string name="ota_sending">Robot-ku update anupparen…</string>
+    <string name="ota_done">Mudinjadhu! Robot puthu firmware-oda restart aagudhu.</string>
+    <string name="ota_not_supported">Indha robot firmware wireless-ah update aagaadhu. Oru thadavai USB vazhiya podunga.</string>
+    <string name="ota_failed">Update fail: %1$s. Robot pazhaya firmware-laye irukkum.</string>
+    <string name="ota_bad_file">Idhu KuttyBot firmware file illa.</string>
+
+    <string name="onb_welcome_title">Vanakkam! Naan %1$s</string>
+    <string name="onb_welcome_body">Naan rendu wheel-la balance pannura kutty robot. Unga phone dhaan en face. Setup-ku 3 nimisham dhaan aagum.</string>
+    <string name="onb_connect_title">Unga robot-a kandupidi</string>
+    <string name="onb_connect_body">Robot-a on pannunga. Keezha KuttyBot-XXXX-nu varum. Tap panni connect pannunga. Mudhalla connect aagura phone dhaan owner.</string>
+    <string name="onb_connected">%1$s connect aachu!</string>
+    <string name="onb_skip">Apram</string>
+    <string name="onb_wheel_title">Wheel test</string>
+    <string name="onb_wheel_body">Test L, Test R amuthi wheel-a paarunga.</string>
+    <string name="onb_cal_title">Calibration</string>
+    <string name="onb_cal_body">Oru robot-ku oru thadavai podhum. Ovvoru step-layum robot-a kaila pidinga.</string>
+    <string name="onb_already_calibrated">Indha robot already calibrate aagiyirukku. Skip pannalaam.</string>
+    <string name="onb_names_title">Per</string>
+    <string name="onb_done">Poalaam!</string>
+
+    <string name="notif_channel_link">Robot connection</string>
+    <string name="notif_link_text">Connected. Tap panni open pannunga.</string>
+    <string name="notif_channel_reminders">Kutty reminders</string>
+    <string name="notif_reminder_title">%1$s reminder</string>
+
+    <string name="reply_on_my_way">Seri, poren!</string>
+    <string name="reply_stopping">Nikkuren.</string>
+    <string name="reply_opening_app">%1$s open pannren!</string>
+    <string name="reply_timer_started">%1$d minute timer start!</string>
+    <string name="reply_timer_done">Time mudinjachu! Break eduthukonga.</string>
+    <string name="reply_time">Ippo mani %1$s</string>
+    <string name="reply_reminder">Reminder: %1$s</string>
+    <string name="reply_greet">Vanakkam! Eppadi irukeenga?</string>
+    <string name="reply_peekaboo">Peekaboo!</string>
+    <string name="reply_peekaboo_start">Un face-a maraichu kaattu!</string>
+    <string name="reply_dance_party">Dance party!</string>
+    <string name="reply_offer_ai_apps">Idhukku answer panna AI app-la kekkalaama?</string>
+    <string name="reply_ai_error">Sorry, internet-la problem. Konjam kazhichu kelunga.</string>
+    <string name="reply_dont_know">Hmm, theriyala.</string>
+    <string name="reply_no_speech">Indha phone-la speech service illa. Type pannunga.</string>
+    <string name="reply_fell">Aiyo! Vizhundhutten.</string>
+    <string name="reply_low_battery">Battery kammi aaiduchu. Charge pannunga.</string>
+    <string name="reply_simon_watch">Naan seiradha paaru!</string>
+    <string name="reply_simon_your_turn">Ippo nee!</string>
+    <string name="reply_simon_super">Super!</string>
+    <string name="reply_simon_over">Thappu! Game over.</string>
+    <string name="trick_dance">Dance time!</string>
+    <string name="trick_spin">Wheee!</string>
+    <string name="trick_nod">Seri seri!</string>
+    <string name="trick_other">Ithu paaru!</string>
+    <string name="mood_sleepy_line">Konjam thoongaren…</string>
+    <string name="mood_love_line">Ungala romba pidikkum!</string>
+    <string name="mood_angry_line">Grrr!</string>
+    <string name="mood_happy_line">Happy-ah irukken!</string>
+
+    <string-array name="jokes">
+        <item>Computer-ku yen sali pidichadhu? Window open-ah vittutaanga!</item>
+        <item>Robot-ku pidicha snack enna? Micro chips!</item>
+        <item>Battery yen sogama irukku? Charge illaama thaniya irukku!</item>
+        <item>Naan yen school-ku poga maatten? Already naan oru smart bot!</item>
+        <item>Phone yen kalyanam pannala? Ring vandhuchu, aana connect aagala!</item>
+    </string-array>
+</resources>

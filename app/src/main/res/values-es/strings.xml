@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kutty Bot</string>
+
+    <string name="back">Atrás</string>
+    <string name="next">Siguiente</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="delete">Borrar</string>
+    <string name="start">Empezar</string>
+    <string name="stop">Parar</string>
+    <string name="stop_big">PARAR</string>
+    <string name="off">No</string>
+    <string name="show">Mostrar</string>
+    <string name="hide">Ocultar</string>
+    <string name="connect">Conectar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="balance">Equilibrar</string>
+    <string name="stand_up">Levántate</string>
+    <string name="perm_denied">Hace falta un permiso. Puedes darlo en los ajustes de la app en el teléfono.</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_drive">Conducir</string>
+    <string name="nav_talk">Hablar</string>
+    <string name="nav_games">Juegos</string>
+    <string name="nav_face">Cara</string>
+
+    <string name="state_ready">Listo</string>
+    <string name="state_balancing">En equilibrio</string>
+    <string name="state_fallen">Se cayó</string>
+    <string name="state_standing_up">Levantándose</string>
+    <string name="state_low_battery">Batería baja</string>
+    <string name="state_needs_cal">Necesita calibración</string>
+    <string name="conn_connected">Conectado</string>
+    <string name="conn_searching">Buscando…</string>
+    <string name="conn_connecting">Conectando…</string>
+    <string name="conn_locked">Falta el código</string>
+    <string name="conn_tap">Toca: conectar</string>
+
+    <string name="face_hint">Toca para hablar · Mantén para el menú</string>
+    <string name="face_desc">Cara del robot. Toca para hablar, mantén pulsado para abrir el menú.</string>
+
+    <string name="home_hello">¡Hola!</string>
+    <string name="home_ready">%1$s está listo</string>
+    <string name="home_not_connected">%1$s no está conectado</string>
+    <string name="home_ai_apps">ABRIR UNA APP DE IA</string>
+    <string name="legacy_fw_title">FIRMWARE ANTIGUO</string>
+    <string name="legacy_fw_body">Este robot tiene el firmware 1.x: sin código de dueño ni actualizaciones inalámbricas. Instala el firmware 2 una vez por USB (mira el README). Después, las actualizaciones llegan desde la app.</string>
+
+    <string name="drive_title">Conducir</string>
+    <string name="drive_sub">Mover, trucos</string>
+    <string name="drive_tilt">INCLINACIÓN</string>
+    <string name="drive_motor">MOTOR</string>
+    <string name="drive_stick_desc">Joystick. Arrastra para mover el robot.</string>
+    <string name="speed_slow">Lento</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Rápido</string>
+    <string name="trick_btn_spin">Girar</string>
+    <string name="trick_btn_dance">Bailar</string>
+    <string name="trick_btn_nod">Asentir</string>
+    <string name="trick_btn_wiggle">Menearse</string>
+
+    <string name="talk_title">Hablar</string>
+    <string name="talk_sub">Voz y chat</string>
+    <string name="talk_listening">ESCUCHANDO…</string>
+    <string name="talk_thinking">PENSANDO…</string>
+    <string name="talk_tap_mic">TOCA EL MICRO</string>
+    <string name="talk_no_mic_service">SIN SERVICIO DE VOZ: ESCRIBE ABAJO</string>
+    <string name="talk_ai_badge">IA</string>
+    <string name="talk_ai_key_hint">Añade una clave de IA en Ajustes y %1$s responderá solo</string>
+    <string name="talk_examples">Prueba: \"adelante\", \"baila\", \"cuéntame un chiste\", \"abre Claude\", \"temporizador de 10 minutos\"</string>
+    <string name="talk_type_hint">Escribe aquí…</string>
+    <string name="talk_mic">Hablar (micrófono)</string>
+
+    <string name="games_title">Juegos</string>
+    <string name="games_sub">Baile, cucú</string>
+    <string name="games_mood">ÁNIMO DE %1$s</string>
+    <string name="mood_happy">Feliz</string>
+    <string name="mood_love">Amor</string>
+    <string name="mood_sleepy">Sueño</string>
+    <string name="mood_angry">Enfado</string>
+    <string name="mood_normal">Normal</string>
+    <string name="games_follow">Sígueme</string>
+    <string name="games_follow_on">Sígueme: SÍ</string>
+    <string name="games_follow_sub">Gira para mirarte la cara</string>
+    <string name="games_party">Fiesta de baile</string>
+    <string name="games_party_on">Fiesta: SÍ</string>
+    <string name="games_party_sub">Baila con tu música</string>
+    <string name="games_peekaboo">Cucú</string>
+    <string name="games_peekaboo_on">Cucú: SÍ</string>
+    <string name="games_peekaboo_sub">Escóndete y te busca</string>
+    <string name="simon_title">Simón dice</string>
+    <string name="simon_sub">Copia los movimientos</string>
+    <string name="simon_watch">Mira…</string>
+    <string name="simon_level">Nivel %1$d: %2$d/%3$d</string>
+    <string name="simon_stop">Parar</string>
+    <string name="move_forward">Adelante</string>
+    <string name="move_back">Atrás</string>
+    <string name="move_left">Izquierda</string>
+    <string name="move_right">Derecha</string>
+    <string name="privacy_camera_note">La cámara solo se usa para estos juegos y el saludo. Las caras se detectan en el teléfono; no se guarda ni se envía vídeo.</string>
+
+    <string name="agent_title">Asistente</string>
+    <string name="agent_sub">Recordatorios, temporizador</string>
+    <string name="agent_timer_label">TEMPORIZADOR</string>
+    <string name="agent_timer_sub">Al terminar, %1$s baila</string>
+    <string name="agent_minutes">%1$d min</string>
+    <string name="agent_greet_label">SALUDO</string>
+    <string name="agent_greet">Saludarme cuando me siento en el escritorio (usa la cámara)</string>
+    <string name="agent_exact_title">RECORDATORIOS PUNTUALES</string>
+    <string name="agent_exact_body">Los recordatorios pueden llegar unos minutos tarde. Permite \"Alarmas y recordatorios\" para que suenen a su hora.</string>
+    <string name="agent_exact_allow">Permitir</string>
+    <string name="agent_today">HOY</string>
+    <string name="agent_no_reminders">Todavía no hay recordatorios.</string>
+    <string name="agent_new_reminder">Nuevo recordatorio…</string>
+    <string name="agent_done_desc">Hecho: %1$s</string>
+
+    <string name="code_title">Código</string>
+    <string name="code_sub">Crea un programa con bloques</string>
+    <string name="code_palette">TOCA UN BLOQUE PARA AÑADIRLO</string>
+    <string name="code_program">PROGRAMA (%1$d/%2$d)</string>
+    <string name="code_empty">Vacío. Añade bloques de arriba.</string>
+    <string name="code_repeat">Repetir el programa dos veces</string>
+    <string name="code_run">Ejecutar</string>
+    <string name="code_clear">Borrar todo</string>
+    <string name="code_move_up">Subir</string>
+    <string name="code_move_down">Bajar</string>
+    <string name="code_say_default">¡Hola!</string>
+    <string name="code_tip">Consejo: añade bloques, ponlos en orden y toca Ejecutar. El robot los hace uno a uno.</string>
+    <string name="block_forward">Adelante</string>
+    <string name="block_back">Atrás</string>
+    <string name="block_left">Izquierda</string>
+    <string name="block_right">Derecha</string>
+    <string name="block_spin">Girar</string>
+    <string name="block_dance">Bailar</string>
+    <string name="block_nod">Asentir</string>
+    <string name="block_wiggle">Menearse</string>
+    <string name="block_happy">Feliz</string>
+    <string name="block_love">Amor</string>
+    <string name="block_sleepy">Sueño</string>
+    <string name="block_wait">Esperar 1 s</string>
+    <string name="block_say">Decir</string>
+
+    <string name="picker_title">Elige tu robot</string>
+    <string name="picker_body">Enciende el robot. Cada robot tiene su propio nombre, como KuttyBot-A1F3.</string>
+    <string name="picker_searching">Buscando robots cerca…</string>
+    <string name="picker_searching_short">Buscando…</string>
+    <string name="picker_search_again">Buscar otra vez</string>
+    <string name="picker_none">No se encontró ningún robot. ¿Está encendido y cerca?</string>
+    <string name="picker_connected">Conectado</string>
+    <string name="picker_signal">Señal %1$s</string>
+    <string name="owner_locked_title">Este robot ya tiene dueño</string>
+    <string name="owner_locked_body">Este robot pertenece a otro teléfono. Escribe el código de dueño que aparece en ese teléfono (Ajustes › Código de dueño).</string>
+    <string name="owner_code_label">Código de dueño</string>
+    <string name="owner_unlock">Desbloquear</string>
+    <string name="owner_reset_help">¿Perdiste el código? Enciende el robot boca abajo (ruedas arriba) y déjalo quieto 3 segundos. Las ruedas se mueven una vez y el próximo teléfono que se conecte será el dueño.</string>
+
+    <string name="wheel_title">PRUEBA DE RUEDAS</string>
+    <string name="wheel_help">Cada rueda debe girar hacia delante. Si alguna gira hacia atrás, toca su botón Invertir.</string>
+    <string name="wheel_test_l">Probar I</string>
+    <string name="wheel_flip_l">Invertir I</string>
+    <string name="wheel_test_r">Probar D</string>
+    <string name="wheel_flip_r">Invertir D</string>
+    <string name="cal_title">CALIBRACIÓN (UNA VEZ)</string>
+    <string name="cal_step1">1. Sujeta el robot recto y quieto. Luego toca Siguiente.</string>
+    <string name="cal_step2">2. Ahora inclínalo despacio unos 20° hacia delante (hacia la pantalla) y sujétalo. Luego toca Siguiente.</string>
+    <string name="cal_step3">3. Sujeta el robot en su punto de equilibrio (donde se siente más ligero en la mano). Luego toca Guardar.</string>
+    <string name="cal_done">¡Calibración hecha! Toca Equilibrar.</string>
+    <string name="cal_again">Otra vez</string>
+    <string name="cal_wait">Midiendo…</string>
+    <string name="cal_auto_stand">Levantarse solo</string>
+    <string name="cal_skip_wait">¿El robot no responde? Toca para seguir igualmente.</string>
+    <string name="cal_reply_tilt_more">Inclínalo un poco más y toca Siguiente otra vez.</string>
+    <string name="cal_reply_tilt_slower">Inclínalo más despacio. Empieza otra vez desde el paso 1.</string>
+    <string name="cal_reply_fail">El robot no pudo leer su sensor. Revisa el cableado del MPU6050.</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_connection">CONEXIÓN DEL ROBOT</string>
+    <string name="settings_conn_connected">Conectado a %1$s: %2$s, batería %3$s V</string>
+    <string name="settings_conn_scanning">Buscando %1$s…</string>
+    <string name="settings_conn_off">No conectado. ¿Está encendido el robot? ¿Está activado el Bluetooth?</string>
+    <string name="settings_change_robot">Cambiar robot</string>
+    <string name="settings_forget_robot">Olvidar robot</string>
+    <string name="settings_owner_code">Código de dueño: %1$s</string>
+    <string name="settings_owner_code_help">Este código demuestra que el robot es tuyo. Escríbelo en otro teléfono para manejar el mismo robot. Solo puede haber un teléfono conectado a la vez.</string>
+    <string name="settings_robot_reply">Robot: %1$s</string>
+    <string name="settings_advanced">Ajustes avanzados</string>
+    <string name="settings_advanced_help">Muestra el ajuste de equilibrio (PID). Solo hace falta en un robot casero que tiembla o se cae.</string>
+    <string name="tuning_title">AJUSTE DE EQUILIBRIO</string>
+    <string name="tuning_kp">Kp (ángulo)</string>
+    <string name="tuning_kd">Kd (giroscopio)</string>
+    <string name="tuning_ksp">Ksp (velocidad)</string>
+    <string name="tuning_isp">Isp (deriva)</string>
+    <string name="tuning_send">Enviar al robot</string>
+    <string name="tuning_default">Por defecto</string>
+    <string name="tuning_help">¿Tiembla? Baja Kp. ¿Se cae despacio? Sube Kp.</string>
+    <string name="settings_firmware">FIRMWARE DEL ROBOT</string>
+    <string name="settings_fw_robot">Firmware del robot: %1$s</string>
+    <string name="settings_fw_update_bundled">Actualizar a %1$s</string>
+    <string name="settings_fw_reinstall">Reinstalar %1$s</string>
+    <string name="settings_fw_pick">Instalar desde un archivo .bin</string>
+    <string name="settings_fw_progress">Enviando… %1$d%%</string>
+    <string name="settings_fw_help">Una actualización tarda unos 2 minutos. Deja el teléfono cerca del robot y el robot encendido. Si falla, el robot conserva su firmware anterior.</string>
+    <string name="settings_ai">CEREBRO IA (OPCIONAL)</string>
+    <string name="settings_api_key">Clave API</string>
+    <string name="settings_model">Modelo (vacío = por defecto)</string>
+    <string name="settings_ai_cost">Tu clave se guarda cifrada solo en este teléfono. Cada respuesta se cobra en tu cuenta de IA.</string>
+    <string name="settings_kids_mode">Modo niños (respuestas aptas para niños)</string>
+    <string name="settings_ai_disclosure">Las respuestas marcadas IA las escribe un modelo de IA, no una persona.</string>
+    <string name="settings_robot">ROBOT</string>
+    <string name="settings_robot_name">Nombre del robot</string>
+    <string name="settings_your_name">Tu nombre (opcional)</string>
+    <string name="settings_eye_colour">Color de ojos</string>
+    <string name="settings_face_area">Zona de la cara (sobre la base)</string>
+    <string name="settings_flip_follow">Cambiar izquierda/derecha en Sígueme</string>
+    <string name="settings_language">IDIOMA</string>
+    <string name="settings_privacy">PRIVACIDAD</string>
+    <string name="privacy_summary">El seguimiento de caras funciona en este teléfono; ningún vídeo sale de él. El servicio de voz del teléfono convierte lo que dices en texto. Los chats solo van a una empresa de IA si añades tu propia clave. Tu clave de IA y los códigos del robot se quedan en este teléfono y no se incluyen en copias de seguridad.</string>
+    <string name="settings_share_crash">Compartir el último informe de error</string>
+    <string name="settings_clear_crash">Borrar informe de error</string>
+    <string name="settings_delete_all">Borrar todos mis datos</string>
+    <string name="settings_about">KuttyBot %1$s</string>
+    <string name="delete_title">¿Borrar todo?</string>
+    <string name="delete_body">Se borran de este teléfono los ajustes, recordatorios, programas, tu clave de IA y los códigos del robot, y la configuración empieza de nuevo. No se puede deshacer.</string>
+
+    <string name="ota_sending">Enviando la actualización al robot…</string>
+    <string name="ota_done">¡Hecho! El robot se reinicia con el nuevo firmware.</string>
+    <string name="ota_not_supported">El firmware de este robot no se actualiza de forma inalámbrica. Instálalo una vez por USB.</string>
+    <string name="ota_failed">La actualización falló: %1$s. El robot conserva su firmware anterior.</string>
+    <string name="ota_bad_file">Ese archivo no es un firmware de KuttyBot.</string>
+
+    <string name="onb_welcome_title">¡Hola! Soy %1$s</string>
+    <string name="onb_welcome_body">Soy un robot pequeño que se equilibra sobre dos ruedas, y tu teléfono es mi cara. La configuración tarda unos 3 minutos.</string>
+    <string name="onb_connect_title">Encuentra tu robot</string>
+    <string name="onb_connect_body">Enciende el robot. Aparecerá abajo como KuttyBot-XXXX. Tócalo para conectar. El primer teléfono que se conecta será su dueño.</string>
+    <string name="onb_connected">¡Conectado a %1$s!</string>
+    <string name="onb_skip">Más tarde</string>
+    <string name="onb_wheel_title">Prueba de ruedas</string>
+    <string name="onb_wheel_body">Toca Probar I y Probar D y mira las ruedas.</string>
+    <string name="onb_cal_title">Calibración</string>
+    <string name="onb_cal_body">Se hace una vez por robot. Sujeta el robot con la mano en cada paso.</string>
+    <string name="onb_already_calibrated">Este robot ya está calibrado. Puedes saltar este paso.</string>
+    <string name="onb_names_title">Nombres</string>
+    <string name="onb_done">¡Vamos!</string>
+
+    <string name="notif_channel_link">Conexión del robot</string>
+    <string name="notif_link_text">Conectado. Toca para abrir.</string>
+    <string name="notif_channel_reminders">Recordatorios</string>
+    <string name="notif_reminder_title">Recordatorio de %1$s</string>
+
+    <string name="reply_on_my_way">¡Voy!</string>
+    <string name="reply_stopping">Me paro.</string>
+    <string name="reply_opening_app">¡Abriendo %1$s!</string>
+    <string name="reply_timer_started">¡Temporizador de %1$d minutos en marcha!</string>
+    <string name="reply_timer_done">¡Se acabó el tiempo! Tómate un descanso.</string>
+    <string name="reply_time">Son las %1$s</string>
+    <string name="reply_reminder">Recordatorio: %1$s</string>
+    <string name="reply_greet">¡Hola! ¡Qué bien verte!</string>
+    <string name="reply_peekaboo">¡Cucú!</string>
+    <string name="reply_peekaboo_start">¡Escóndete la cara!</string>
+    <string name="reply_dance_party">¡Fiesta de baile!</string>
+    <string name="reply_offer_ai_apps">¿Abro una app de IA para eso?</string>
+    <string name="reply_ai_error">Perdona, no pude conectar con mi cerebro. Revisa internet.</string>
+    <string name="reply_dont_know">Mmm, no lo sé.</string>
+    <string name="reply_no_speech">Este teléfono no tiene servicio de voz. Escribe, por favor.</string>
+    <string name="reply_fell">¡Uy! Me caí.</string>
+    <string name="reply_low_battery">Tengo poca batería. Cárgame, por favor.</string>
+    <string name="reply_simon_watch">¡Mírame!</string>
+    <string name="reply_simon_your_turn">¡Tu turno!</string>
+    <string name="reply_simon_super">¡Genial!</string>
+    <string name="reply_simon_over">¡Uy! Fin del juego.</string>
+    <string name="trick_dance">¡A bailar!</string>
+    <string name="trick_spin">¡Yupiii!</string>
+    <string name="trick_nod">¡Sí, sí!</string>
+    <string name="trick_other">¡Mira esto!</string>
+    <string name="mood_sleepy_line">Tengo un poco de sueño…</string>
+    <string name="mood_love_line">¡Me caes muy bien!</string>
+    <string name="mood_angry_line">¡Grrr!</string>
+    <string name="mood_happy_line">¡Estoy feliz!</string>
+
+    <string-array name="jokes">
+        <item>¿Por qué el robot se fue de vacaciones? ¡Necesitaba recargarse!</item>
+        <item>¿Cuál es la merienda favorita de un robot? ¡Los microchips!</item>
+        <item>¿Por qué el ordenador tenía frío? ¡Dejó las ventanas abiertas!</item>
+        <item>¿Qué le dijo el teléfono al cargador? ¡Sin ti me apago!</item>
+        <item>¿Por qué el robot cruzó la calle? ¡Estaba programado para eso!</item>
+    </string-array>
+</resources>

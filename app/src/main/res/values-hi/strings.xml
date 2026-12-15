@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kutty Bot</string>
+
+    <string name="back">वापस</string>
+    <string name="next">आगे</string>
+    <string name="save">सेव करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="close">बंद करें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="start">शुरू</string>
+    <string name="stop">रुको</string>
+    <string name="stop_big">रुको</string>
+    <string name="off">बंद</string>
+    <string name="show">दिखाएँ</string>
+    <string name="hide">छिपाएँ</string>
+    <string name="connect">कनेक्ट</string>
+    <string name="disconnect">डिस्कनेक्ट</string>
+    <string name="balance">बैलेंस</string>
+    <string name="stand_up">खड़े हो</string>
+    <string name="perm_denied">इसके लिए अनुमति चाहिए। फ़ोन की ऐप सेटिंग में इसे चालू करें।</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_drive">चलाओ</string>
+    <string name="nav_talk">बात करो</string>
+    <string name="nav_games">गेम्स</string>
+    <string name="nav_face">चेहरा</string>
+
+    <string name="state_ready">तैयार</string>
+    <string name="state_balancing">बैलेंस कर रहा है</string>
+    <string name="state_fallen">गिर गया</string>
+    <string name="state_standing_up">खड़ा हो रहा है</string>
+    <string name="state_low_battery">बैटरी कम</string>
+    <string name="state_needs_cal">कैलिब्रेशन चाहिए</string>
+    <string name="conn_connected">कनेक्टेड</string>
+    <string name="conn_searching">ढूँढ रहा है…</string>
+    <string name="conn_connecting">कनेक्ट हो रहा है…</string>
+    <string name="conn_locked">ओनर कोड चाहिए</string>
+    <string name="conn_tap">टैप: कनेक्ट</string>
+
+    <string name="face_hint">बात करने के लिए टैप करें · मेनू के लिए दबाए रखें</string>
+    <string name="face_desc">रोबोट का चेहरा। बात करने के लिए टैप करें, मेनू के लिए दबाए रखें।</string>
+
+    <string name="home_hello">नमस्ते!</string>
+    <string name="home_ready">%1$s तैयार है</string>
+    <string name="home_not_connected">%1$s कनेक्ट नहीं है</string>
+    <string name="home_ai_apps">AI ऐप खोलें</string>
+    <string name="legacy_fw_title">पुराना फ़र्मवेयर</string>
+    <string name="legacy_fw_body">इस रोबोट में फ़र्मवेयर 1.x है: न ओनर कोड, न वायरलेस अपडेट। एक बार USB से फ़र्मवेयर 2 डालें (README देखें)। उसके बाद अपडेट ऐप से आएँगे।</string>
+
+    <string name="drive_title">चलाओ</string>
+    <string name="drive_sub">स्टीयर, करतब</string>
+    <string name="drive_tilt">झुकाव</string>
+    <string name="drive_motor">मोटर</string>
+    <string name="drive_stick_desc">जॉयस्टिक। रोबोट चलाने के लिए खींचें।</string>
+    <string name="speed_slow">धीमा</string>
+    <string name="speed_normal">सामान्य</string>
+    <string name="speed_fast">तेज़</string>
+    <string name="trick_btn_spin">घूमो</string>
+    <string name="trick_btn_dance">नाचो</string>
+    <string name="trick_btn_nod">सिर हिलाओ</string>
+    <string name="trick_btn_wiggle">मटको</string>
+
+    <string name="talk_title">बात करो</string>
+    <string name="talk_sub">आवाज़ और चैट</string>
+    <string name="talk_listening">सुन रहा हूँ…</string>
+    <string name="talk_thinking">सोच रहा हूँ…</string>
+    <string name="talk_tap_mic">माइक दबाएँ</string>
+    <string name="talk_no_mic_service">स्पीच सर्विस नहीं है: नीचे टाइप करें</string>
+    <string name="talk_ai_badge">AI</string>
+    <string name="talk_ai_key_hint">सेटिंग में AI की डालें, फिर %1$s खुद जवाब देगा</string>
+    <string name="talk_examples">आज़माएँ: \"आगे चलो\", \"नाचो\", \"एक जोक सुनाओ\", \"Claude खोलो\", \"10 मिनट टाइमर\"</string>
+    <string name="talk_type_hint">यहाँ टाइप करें…</string>
+    <string name="talk_mic">बात करो (माइक)</string>
+
+    <string name="games_title">गेम्स</string>
+    <string name="games_sub">डांस, पीकाबू</string>
+    <string name="games_mood">%1$s का मूड</string>
+    <string name="mood_happy">खुश</string>
+    <string name="mood_love">प्यार</string>
+    <string name="mood_sleepy">नींद</string>
+    <string name="mood_angry">गुस्सा</string>
+    <string name="mood_normal">सामान्य</string>
+    <string name="games_follow">मेरे पीछे आओ</string>
+    <string name="games_follow_on">फ़ॉलो: चालू</string>
+    <string name="games_follow_sub">आपका चेहरा देखकर मुड़ता है</string>
+    <string name="games_party">डांस पार्टी</string>
+    <string name="games_party_on">पार्टी: चालू</string>
+    <string name="games_party_sub">आपके गाने पर नाचता है</string>
+    <string name="games_peekaboo">पीकाबू</string>
+    <string name="games_peekaboo_on">पीकाबू: चालू</string>
+    <string name="games_peekaboo_sub">चेहरा छिपाओ, वह ढूँढेगा</string>
+    <string name="simon_title">साइमन कहता है</string>
+    <string name="simon_sub">चालें दोहराओ</string>
+    <string name="simon_watch">देखो…</string>
+    <string name="simon_level">लेवल %1$d: %2$d/%3$d</string>
+    <string name="simon_stop">रुको</string>
+    <string name="move_forward">आगे</string>
+    <string name="move_back">पीछे</string>
+    <string name="move_left">बाएँ</string>
+    <string name="move_right">दाएँ</string>
+    <string name="privacy_camera_note">कैमरा सिर्फ़ इन गेम्स और नमस्ते के लिए है। चेहरा फ़ोन पर ही पहचाना जाता है; कोई वीडियो सेव या भेजा नहीं जाता।</string>
+
+    <string name="agent_title">डेस्क एजेंट</string>
+    <string name="agent_sub">रिमाइंडर, टाइमर</string>
+    <string name="agent_timer_label">फ़ोकस टाइमर</string>
+    <string name="agent_timer_sub">खत्म होने पर %1$s नाचेगा</string>
+    <string name="agent_minutes">%1$d मिनट</string>
+    <string name="agent_greet_label">डेस्क नमस्ते</string>
+    <string name="agent_greet">जब मैं डेस्क पर बैठूँ तो नमस्ते कहो (कैमरा इस्तेमाल होगा)</string>
+    <string name="agent_exact_title">रिमाइंडर सही समय पर</string>
+    <string name="agent_exact_body">रिमाइंडर कुछ मिनट देर से आ सकते हैं। \"Alarms &amp; reminders\" की अनुमति दें ताकि वे सही समय पर बजें।</string>
+    <string name="agent_exact_allow">अनुमति दें</string>
+    <string name="agent_today">आज</string>
+    <string name="agent_no_reminders">अभी कोई रिमाइंडर नहीं।</string>
+    <string name="agent_new_reminder">नया रिमाइंडर…</string>
+    <string name="agent_done_desc">हो गया: %1$s</string>
+
+    <string name="code_title">कोड</string>
+    <string name="code_sub">ब्लॉक से प्रोग्राम बनाओ</string>
+    <string name="code_palette">जोड़ने के लिए ब्लॉक पर टैप करें</string>
+    <string name="code_program">प्रोग्राम (%1$d/%2$d)</string>
+    <string name="code_empty">खाली है। ऊपर से ब्लॉक जोड़ें।</string>
+    <string name="code_repeat">प्रोग्राम दो बार चलाओ</string>
+    <string name="code_run">चलाओ</string>
+    <string name="code_clear">साफ़ करें</string>
+    <string name="code_move_up">ऊपर</string>
+    <string name="code_move_down">नीचे</string>
+    <string name="code_say_default">नमस्ते!</string>
+    <string name="code_tip">टिप: ब्लॉक जोड़ें, क्रम में रखें, फिर चलाओ दबाएँ। रोबोट एक-एक करके करेगा।</string>
+    <string name="block_forward">आगे</string>
+    <string name="block_back">पीछे</string>
+    <string name="block_left">बाएँ</string>
+    <string name="block_right">दाएँ</string>
+    <string name="block_spin">घूमो</string>
+    <string name="block_dance">नाचो</string>
+    <string name="block_nod">सिर हिलाओ</string>
+    <string name="block_wiggle">मटको</string>
+    <string name="block_happy">खुश</string>
+    <string name="block_love">प्यार</string>
+    <string name="block_sleepy">नींद</string>
+    <string name="block_wait">1 सेकंड रुको</string>
+    <string name="block_say">बोलो</string>
+
+    <string name="picker_title">अपना रोबोट चुनें</string>
+    <string name="picker_body">रोबोट चालू करें। हर रोबोट का अपना नाम होता है, जैसे KuttyBot-A1F3।</string>
+    <string name="picker_searching">पास के रोबोट ढूँढ रहा है…</string>
+    <string name="picker_searching_short">ढूँढ रहा है…</string>
+    <string name="picker_search_again">फिर से ढूँढें</string>
+    <string name="picker_none">कोई रोबोट नहीं मिला। क्या वह चालू है और पास में है?</string>
+    <string name="picker_connected">कनेक्टेड</string>
+    <string name="picker_signal">सिग्नल %1$s</string>
+    <string name="owner_locked_title">इस रोबोट का ओनर है</string>
+    <string name="owner_locked_body">यह रोबोट किसी दूसरे फ़ोन का है। उस फ़ोन पर दिख रहा ओनर कोड लिखें (सेटिंग › ओनर कोड)।</string>
+    <string name="owner_code_label">ओनर कोड</string>
+    <string name="owner_unlock">अनलॉक</string>
+    <string name="owner_reset_help">कोड भूल गए? रोबोट को उल्टा (पहिये ऊपर) रखकर चालू करें और 3 सेकंड स्थिर रखें। पहिये एक बार हिलेंगे, और अगला कनेक्ट होने वाला फ़ोन ओनर बनेगा।</string>
+
+    <string name="wheel_title">पहिया टेस्ट</string>
+    <string name="wheel_help">हर पहिया आगे घूमना चाहिए। अगर कोई पीछे घूमे, तो उसका Flip दबाएँ।</string>
+    <string name="wheel_test_l">टेस्ट L</string>
+    <string name="wheel_flip_l">Flip L</string>
+    <string name="wheel_test_r">टेस्ट R</string>
+    <string name="wheel_flip_r">Flip R</string>
+    <string name="cal_title">कैलिब्रेशन (एक बार)</string>
+    <string name="cal_step1">1. रोबोट को सीधा और स्थिर पकड़ें। फिर आगे दबाएँ।</string>
+    <string name="cal_step2">2. अब धीरे से लगभग 20° आगे (स्क्रीन की ओर) झुकाएँ और पकड़े रहें। फिर आगे दबाएँ।</string>
+    <string name="cal_step3">3. रोबोट को उसके बैलेंस पॉइंट पर पकड़ें (जहाँ हाथ में सबसे हल्का लगे)। फिर सेव दबाएँ।</string>
+    <string name="cal_done">कैलिब्रेशन पूरा! बैलेंस दबाएँ।</string>
+    <string name="cal_again">फिर से</string>
+    <string name="cal_wait">माप रहा है…</string>
+    <string name="cal_auto_stand">अपने आप खड़ा हो</string>
+    <string name="cal_skip_wait">रोबोट ने जवाब नहीं दिया? आगे बढ़ने के लिए टैप करें।</string>
+    <string name="cal_reply_tilt_more">थोड़ा और झुकाएँ, फिर आगे दबाएँ।</string>
+    <string name="cal_reply_tilt_slower">धीरे झुकाएँ। स्टेप 1 से फिर शुरू करें।</string>
+    <string name="cal_reply_fail">रोबोट सेंसर नहीं पढ़ पाया। MPU6050 की वायरिंग जाँचें।</string>
+
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_connection">रोबोट कनेक्शन</string>
+    <string name="settings_conn_connected">%1$s से कनेक्टेड: %2$s, बैटरी %3$s V</string>
+    <string name="settings_conn_scanning">%1$s को ढूँढ रहा है…</string>
+    <string name="settings_conn_off">कनेक्ट नहीं है। क्या रोबोट चालू है? क्या ब्लूटूथ चालू है?</string>
+    <string name="settings_change_robot">रोबोट बदलें</string>
+    <string name="settings_forget_robot">रोबोट भूल जाएँ</string>
+    <string name="settings_owner_code">ओनर कोड: %1$s</string>
+    <string name="settings_owner_code_help">यह कोड बताता है कि रोबोट आपका है। दूसरे फ़ोन पर लिखकर वही रोबोट चलाएँ। एक समय में एक ही फ़ोन कनेक्ट हो सकता है।</string>
+    <string name="settings_robot_reply">रोबोट: %1$s</string>
+    <string name="settings_advanced">एडवांस सेटिंग</string>
+    <string name="settings_advanced_help">बैलेंस ट्यूनिंग (PID) दिखाता है। सिर्फ़ घर पर बने रोबोट के लिए जो हिलता या गिरता है।</string>
+    <string name="tuning_title">बैलेंस ट्यूनिंग</string>
+    <string name="tuning_kp">Kp (कोण)</string>
+    <string name="tuning_kd">Kd (जायरो)</string>
+    <string name="tuning_ksp">Ksp (गति)</string>
+    <string name="tuning_isp">Isp (ड्रिफ़्ट)</string>
+    <string name="tuning_send">रोबोट को भेजें</string>
+    <string name="tuning_default">डिफ़ॉल्ट</string>
+    <string name="tuning_help">हिल रहा है? Kp घटाएँ। धीरे गिरता है? Kp बढ़ाएँ।</string>
+    <string name="settings_firmware">रोबोट फ़र्मवेयर</string>
+    <string name="settings_fw_robot">रोबोट फ़र्मवेयर: %1$s</string>
+    <string name="settings_fw_update_bundled">%1$s पर अपडेट करें</string>
+    <string name="settings_fw_reinstall">%1$s फिर से डालें</string>
+    <string name="settings_fw_pick">.bin फ़ाइल से डालें</string>
+    <string name="settings_fw_progress">भेज रहा है… %1$d%%</string>
+    <string name="settings_fw_help">अपडेट में लगभग 2 मिनट लगते हैं। फ़ोन रोबोट के पास और रोबोट चालू रखें। फ़ेल होने पर रोबोट पुराना फ़र्मवेयर रखता है।</string>
+    <string name="settings_ai">AI दिमाग (वैकल्पिक)</string>
+    <string name="settings_api_key">API की</string>
+    <string name="settings_model">मॉडल (खाली = डिफ़ॉल्ट)</string>
+    <string name="settings_ai_cost">आपकी की सिर्फ़ इसी फ़ोन पर एन्क्रिप्ट होकर रहती है। हर जवाब का खर्च आपके AI अकाउंट पर आता है।</string>
+    <string name="settings_kids_mode">किड्स मोड (बच्चों के लिए सही जवाब)</string>
+    <string name="settings_ai_disclosure">AI वाले जवाब AI मॉडल ने लिखे हैं, किसी इंसान ने नहीं।</string>
+    <string name="settings_robot">रोबोट</string>
+    <string name="settings_robot_name">रोबोट का नाम</string>
+    <string name="settings_your_name">आपका नाम (वैकल्पिक)</string>
+    <string name="settings_eye_colour">आँखों का रंग</string>
+    <string name="settings_face_area">चेहरे की जगह (पॉड के ऊपर)</string>
+    <string name="settings_flip_follow">फ़ॉलो मी में बाएँ/दाएँ बदलें</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_privacy">प्राइवेसी</string>
+    <string name="privacy_summary">फ़ेस ट्रैकिंग इसी फ़ोन पर चलती है; कैमरा वीडियो बाहर नहीं जाता। आपकी आवाज़ को फ़ोन की स्पीच सर्विस टेक्स्ट में बदलती है। चैट AI कंपनी को तभी जाती है जब आप अपनी की डालते हैं। आपकी AI की और रोबोट कोड इसी फ़ोन पर रहते हैं और बैकअप नहीं होते।</string>
+    <string name="settings_share_crash">आखिरी क्रैश रिपोर्ट शेयर करें</string>
+    <string name="settings_clear_crash">क्रैश रिपोर्ट हटाएँ</string>
+    <string name="settings_delete_all">मेरा सारा डेटा हटाएँ</string>
+    <string name="settings_about">KuttyBot %1$s</string>
+    <string name="delete_title">सब कुछ हटाएँ?</string>
+    <string name="delete_body">सेटिंग, रिमाइंडर, प्रोग्राम, आपकी AI की और रोबोट कोड इस फ़ोन से हट जाएँगे और सेटअप फिर से शुरू होगा। यह वापस नहीं हो सकता।</string>
+
+    <string name="ota_sending">रोबोट को अपडेट भेज रहा है…</string>
+    <string name="ota_done">हो गया! रोबोट नए फ़र्मवेयर के साथ रीस्टार्ट हो रहा है।</string>
+    <string name="ota_not_supported">इस रोबोट का फ़र्मवेयर वायरलेस अपडेट नहीं होता। एक बार USB से डालें।</string>
+    <string name="ota_failed">अपडेट फ़ेल: %1$s। रोबोट पुराना फ़र्मवेयर रखेगा।</string>
+    <string name="ota_bad_file">यह KuttyBot फ़र्मवेयर फ़ाइल नहीं है।</string>
+
+    <string name="onb_welcome_title">नमस्ते! मैं %1$s हूँ</string>
+    <string name="onb_welcome_body">मैं दो पहियों पर बैलेंस करने वाला छोटा रोबोट हूँ, और आपका फ़ोन मेरा चेहरा है। सेटअप में लगभग 3 मिनट लगेंगे।</string>
+    <string name="onb_connect_title">अपना रोबोट ढूँढें</string>
+    <string name="onb_connect_body">रोबोट चालू करें। वह नीचे KuttyBot-XXXX नाम से दिखेगा। कनेक्ट करने के लिए टैप करें। जो फ़ोन पहले कनेक्ट होगा वही ओनर बनेगा।</string>
+    <string name="onb_connected">%1$s से कनेक्ट हो गया!</string>
+    <string name="onb_skip">बाद में</string>
+    <string name="onb_wheel_title">पहिया टेस्ट</string>
+    <string name="onb_wheel_body">टेस्ट L और टेस्ट R दबाएँ और पहिये देखें।</string>
+    <string name="onb_cal_title">कैलिब्रेशन</string>
+    <string name="onb_cal_body">हर रोबोट के लिए एक बार। हर स्टेप में रोबोट को हाथ में पकड़ें।</string>
+    <string name="onb_already_calibrated">यह रोबोट पहले से कैलिब्रेट है। आप इसे छोड़ सकते हैं।</string>
+    <string name="onb_names_title">नाम</string>
+    <string name="onb_done">चलो शुरू करें!</string>
+
+    <string name="notif_channel_link">रोबोट कनेक्शन</string>
+    <string name="notif_link_text">कनेक्टेड। खोलने के लिए टैप करें।</string>
+    <string name="notif_channel_reminders">रिमाइंडर</string>
+    <string name="notif_reminder_title">%1$s रिमाइंडर</string>
+
+    <string name="reply_on_my_way">ठीक है, चलता हूँ!</string>
+    <string name="reply_stopping">रुक रहा हूँ।</string>
+    <string name="reply_opening_app">%1$s खोल रहा हूँ!</string>
+    <string name="reply_timer_started">%1$d मिनट का टाइमर शुरू!</string>
+    <string name="reply_timer_done">समय खत्म! थोड़ा आराम कर लो।</string>
+    <string name="reply_time">अभी %1$s बजे हैं</string>
+    <string name="reply_reminder">याद दिलाना: %1$s</string>
+    <string name="reply_greet">नमस्ते! कैसे हो?</string>
+    <string name="reply_peekaboo">पीकाबू!</string>
+    <string name="reply_peekaboo_start">अपना चेहरा छिपाओ!</string>
+    <string name="reply_dance_party">डांस पार्टी!</string>
+    <string name="reply_offer_ai_apps">इसके लिए AI ऐप खोलूँ?</string>
+    <string name="reply_ai_error">माफ़ करना, इंटरनेट में दिक्कत है। थोड़ी देर बाद पूछो।</string>
+    <string name="reply_dont_know">हम्म, मुझे नहीं पता।</string>
+    <string name="reply_no_speech">इस फ़ोन में स्पीच सर्विस नहीं है। कृपया टाइप करें।</string>
+    <string name="reply_fell">उफ़! मैं गिर गया।</string>
+    <string name="reply_low_battery">मेरी बैटरी कम है। मुझे चार्ज करो।</string>
+    <string name="reply_simon_watch">मुझे देखो!</string>
+    <string name="reply_simon_your_turn">अब तुम्हारी बारी!</string>
+    <string name="reply_simon_super">शाबाश!</string>
+    <string name="reply_simon_over">गलत! गेम खत्म।</string>
+    <string name="trick_dance">डांस टाइम!</string>
+    <string name="trick_spin">वीईई!</string>
+    <string name="trick_nod">हाँ, हाँ!</string>
+    <string name="trick_other">यह देखो!</string>
+    <string name="mood_sleepy_line">थोड़ी नींद आ रही है…</string>
+    <string name="mood_love_line">तुम मुझे बहुत अच्छे लगते हो!</string>
+    <string name="mood_angry_line">ग्र्र्र!</string>
+    <string name="mood_happy_line">मैं खुश हूँ!</string>
+
+    <string-array name="jokes">
+        <item>रोबोट छुट्टी पर क्यों गया? उसे रीचार्ज होना था!</item>
+        <item>रोबोट का पसंदीदा नाश्ता क्या है? माइक्रो चिप्स!</item>
+        <item>कंप्यूटर को ठंड क्यों लगी? उसने विंडो खुली छोड़ दी थी!</item>
+        <item>फ़ोन उदास क्यों था? उसकी बैटरी अकेली थी, कोई चार्जर नहीं!</item>
+        <item>रोबोट ने सड़क क्यों पार की? उसे ऐसा प्रोग्राम किया गया था!</item>
+    </string-array>
+</resources>

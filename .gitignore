@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.kotlin/
+keystore.properties
+*.jks
+*.keystore
+app/src/main/assets/firmware/
