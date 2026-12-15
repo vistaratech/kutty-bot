@@ -3,6 +3,8 @@ package com.kuttybot.app
 import com.kuttybot.app.agent.Reminder
 import com.kuttybot.app.brain.Action
 import com.kuttybot.app.brain.AiError
+import com.kuttybot.app.brain.AiModels
+import com.kuttybot.app.brain.AiTier
 import com.kuttybot.app.brain.AiTags
 import com.kuttybot.app.brain.ApiError
 import com.kuttybot.app.brain.aiErrorOf
@@ -82,6 +84,18 @@ class AiTagsTest {
         assertEquals(AiError.BUSY, aiErrorOf(ApiError(503, "high demand")))
         assertEquals(AiError.BUSY, aiErrorOf(ApiError(429, "quota")))
         assertEquals(AiError.NETWORK, aiErrorOf(java.net.UnknownHostException("no internet")))
+        assertEquals(AiError.BUSY, aiErrorOf(java.net.SocketTimeoutException("slow model")))
+    }
+
+    @Test fun everyTierEndsOnTheFastModel() {
+        AiTier.entries.forEach { t ->
+            assertEquals("gemini-flash-lite-latest", AiModels.gemini.getValue(t).let { if (t == AiTier.FAST) it.first() else it.last() })
+            assertTrue(AiModels.claude.getValue(t).startsWith("claude-"))
+        }
+        assertTrue(AiModels.quickThinking("gemini-flash-lite-latest"))
+        assertTrue(AiModels.quickThinking("gemini-3-flash-preview"))
+        assertFalse(AiModels.quickThinking("gemini-pro-latest"))
+        assertFalse(AiModels.quickThinking("gemini-2.5-flash"))
     }
 
     @Test fun plainReplyUntouched() {

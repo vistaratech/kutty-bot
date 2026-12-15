@@ -23,6 +23,8 @@ class Voice(private val ctx: Context) {
     val partial: StateFlow<String> = _partial
 
     var lang: Lang = Lang.EN
+    /** Speech speed, 1.0 = the phone's normal speed. */
+    var rate: Float = 1.15f
 
     private var recognizer: SpeechRecognizer? = null
     private var tts: TextToSpeech? = null
@@ -90,7 +92,7 @@ class Voice(private val ctx: Context) {
         }
         val res = t.setLanguage(wanted)
         if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) t.setLanguage(Locale.ENGLISH)
-        t.setSpeechRate(1.0f)
+        t.setSpeechRate(rate.coerceIn(0.5f, 2.5f))
         t.setPitch(1.25f)   // a little higher: small robot voice
         t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kutty-${System.nanoTime()}")
     }

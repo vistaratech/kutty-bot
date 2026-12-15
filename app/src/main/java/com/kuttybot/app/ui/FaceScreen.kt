@@ -82,7 +82,7 @@ fun FaceScreen(vm: AppViewModel) {
     val eye = if (listening) EyeCyan else Color(vm.eyeColor)
     // eyes follow your face a little when the camera is on
     val lookX = when {
-        mood == Mood.SEARCH -> wobble * 0.8f
+        mood == Mood.SEARCH || vm.thinking -> wobble * 0.8f   // looks around while the AI thinks
         face != null && System.currentTimeMillis() - (face?.at ?: 0L) < 1500 -> (face?.x ?: 0f) * 0.6f
         else -> 0f
     }

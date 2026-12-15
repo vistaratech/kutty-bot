@@ -37,6 +37,26 @@ enum class AiApp(val label: String, val pkg: String) {
 
 enum class AiProvider { NONE, CLAUDE, GEMINI }
 
+/** How big a model to use. Bigger knows more but answers slower. */
+enum class AiTier { FAST, SMART, BEST }
+
+/** Model choices per tier. Pure, unit tested. Checked with a real key on 2026-12-15. */
+object AiModels {
+    /** Tried in order; a busy or missing model falls through to the next (ending on the fast one). */
+    val gemini: Map<AiTier, List<String>> = mapOf(
+        AiTier.FAST to listOf("gemini-flash-lite-latest", "gemini-3.5-flash-lite"),
+        AiTier.SMART to listOf("gemini-flash-latest", "gemini-3-flash-preview", "gemini-flash-lite-latest"),
+        AiTier.BEST to listOf("gemini-pro-latest", "gemini-flash-latest", "gemini-3-flash-preview", "gemini-flash-lite-latest")
+    )
+    val claude: Map<AiTier, String> = mapOf(
+        AiTier.FAST to "claude-haiku-5-5", AiTier.SMART to "claude-sonnet-5-5", AiTier.BEST to "claude-opus-5-5"
+    )
+
+    /** Gemini 3+ models take thinkingLevel; "low" halves the wait for a short spoken answer. Pro thinks fully. */
+    fun quickThinking(model: String): Boolean =
+        !model.contains("pro") && (model.endsWith("-latest") || model.startsWith("gemini-3") || model.startsWith("gemini-4"))
+}
+
 /** Turns spoken text into an [Action]. Checks the app language's words plus English. Pure Kotlin, unit tested. */
 object CommandParser {
     private val accents = mapOf(
@@ -146,6 +166,7 @@ class ApiError(val code: Int, val body: String) : RuntimeException("HTTP $code $
 
 /** Maps an HTTP failure to what the user can do about it. Pure, unit tested. */
 fun aiErrorOf(e: Exception): AiError = when {
+    e is java.net.SocketTimeoutException -> AiError.BUSY   // the model was too slow
     e !is ApiError -> AiError.NETWORK
     e.code == 401 || e.code == 403 -> AiError.KEY
     e.code == 400 && e.body.contains("API key", ignoreCase = true) -> AiError.KEY
@@ -163,13 +184,9 @@ class AiClient {
     var ownerName: String = ""
     var lang: Lang = Lang.EN
     var kidsMode: Boolean = true
+    var tier: AiTier = AiTier.FAST
 
     private val history = ArrayList<Pair<String, String>>()   // role, text
-
-    companion object {
-        /** Tried in order when the Model field is empty. Checked working on 2026-12-15. */
-        val GEMINI_DEFAULTS = listOf("gemini-flash-lite-latest", "gemini-3.5-flash-lite")
-    }
 
     val enabled: Boolean get() = provider != AiProvider.NONE && apiKey.isNotBlank()
 
@@ -220,10 +237,10 @@ class AiClient {
         AiReply(clean, actions)
     }
 
-    private fun post(url: String, headers: Map<String, String>, body: JSONObject): JSONObject {
+    private fun post(url: String, headers: Map<String, String>, body: JSONObject, readTimeoutMs: Int = 30000): JSONObject {
         val c = URL(url).openConnection() as HttpURLConnection
         c.requestMethod = "POST"
-        c.connectTimeout = 15000; c.readTimeout = 30000
+        c.connectTimeout = 15000; c.readTimeout = readTimeoutMs
         c.doOutput = true
         c.setRequestProperty("content-type", "application/json")
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
@@ -239,7 +256,7 @@ class AiClient {
         val msgs = JSONArray()
         h.forEach { (role, t) -> msgs.put(JSONObject().put("role", role).put("content", t)) }
         val body = JSONObject()
-            .put("model", model.ifBlank { "claude-haiku-5-5" })
+            .put("model", model.ifBlank { AiModels.claude.getValue(tier) })
             .put("max_tokens", 220)
             .put("system", system())
             .put("messages", msgs)
@@ -266,24 +283,38 @@ class AiClient {
         val body = JSONObject()
             .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", system()))))
             .put("contents", contents)
-        // Google retires pinned model names (gemini-2.5-flash is gone for new keys), so by default use the
-        // "latest" alias and fall back to a pinned one when the alias is busy or missing.
-        val candidates = if (model.isBlank()) GEMINI_DEFAULTS else listOf(model.trim())
+        // Google retires pinned model names (gemini-2.5-flash is gone for new keys), so use "latest" aliases
+        // and fall back down the list when a model is busy, missing, out of quota or too slow.
+        val candidates = if (model.isBlank()) AiModels.gemini.getValue(tier) else listOf(model.trim())
         var res: JSONObject? = null
         var last: Exception? = null
-        for (m in candidates) {
+        for ((i, m) in candidates.withIndex()) {
+            val final = i == candidates.size - 1
+            val b = JSONObject(body.toString())
+            if (AiModels.quickThinking(m)) {
+                b.put("generationConfig", JSONObject().put("thinkingConfig", JSONObject().put("thinkingLevel", "low")))
+            }
             try {
-                res = post("https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent", mapOf("x-goog-api-key" to apiKey), body)
+                res = post(
+                    "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent",
+                    mapOf("x-goog-api-key" to apiKey), b,
+                    readTimeoutMs = if (final) 30000 else 12000   // a slow big model should not keep the robot silent
+                )
                 break
             } catch (e: ApiError) {
                 last = e
                 if (aiErrorOf(e) == AiError.KEY) throw e   // a wrong key is wrong for every model
+            } catch (e: java.net.SocketTimeoutException) {
+                last = e
             }
         }
         if (res == null) throw last ?: ApiError(0, "")
         val parts = res.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: return ""
         val sb = StringBuilder()
-        for (i in 0 until parts.length()) sb.append(parts.getJSONObject(i).optString("text"))
+        for (i in 0 until parts.length()) {
+            val part = parts.getJSONObject(i)
+            if (!part.optBoolean("thought")) sb.append(part.optString("text"))
+        }
         return sb.toString().trim()
     }
 }

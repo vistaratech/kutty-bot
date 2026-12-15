@@ -40,6 +40,7 @@ import com.kuttybot.app.BuildConfig
 import com.kuttybot.app.R
 import com.kuttybot.app.Screen
 import com.kuttybot.app.brain.AiProvider
+import com.kuttybot.app.brain.AiTier
 import com.kuttybot.app.robot.Conn
 import com.kuttybot.app.robot.Protocol
 import com.kuttybot.app.util.CrashLog
@@ -147,6 +148,12 @@ fun SettingsScreen(vm: AppViewModel) {
                 if (vm.usingBuiltInKey) Text(stringResource(R.string.settings_ai_builtin), style = T.small.copy(color = Good))
                 // applied at once, so the robot can use the key even if Save is never tapped
                 KField(stringResource(R.string.settings_api_key), vm.apiKey, secret = true) { vm.apiKey = it.trim(); vm.applyAi() }
+                Text(stringResource(R.string.ai_tier_label), style = T.bodyBold)
+                ChipRow(
+                    listOf(AiTier.FAST to stringResource(R.string.ai_tier_fast), AiTier.SMART to stringResource(R.string.ai_tier_smart), AiTier.BEST to stringResource(R.string.ai_tier_best)),
+                    vm.aiTier
+                ) { vm.aiTier = it; vm.saveSettings() }
+                Text(stringResource(R.string.ai_tier_help), style = T.small.copy(color = InkSoft))
                 KField(stringResource(R.string.settings_model), vm.model) { vm.model = it; vm.applyAi() }
                 ChunkyButton(stringResource(R.string.settings_ai_test), Orange, Modifier.fillMaxWidth(), enabled = !vm.aiTesting) { vm.testAi() }
                 vm.aiTestResult?.let { Text(it, style = T.bodyBold) }
@@ -172,6 +179,10 @@ fun SettingsScreen(vm: AppViewModel) {
                 }
             }
             GainSlider(stringResource(R.string.settings_face_area), vm.faceArea, 0.3f, 0.7f) { vm.faceArea = it }
+            GainSlider(stringResource(R.string.settings_voice_speed), vm.voiceRate, 0.7f, 1.8f) { vm.voiceRate = it; vm.voice.rate = it }
+            ChunkyButton(stringResource(R.string.settings_voice_test), Paper, Modifier.fillMaxWidth(), shadow = 0.dp) {
+                vm.saveSettings(); vm.say(ctx.getString(R.string.reply_greet))
+            }
             CheckRow(stringResource(R.string.settings_flip_follow), vm.flipFollow) { vm.flipFollow = !vm.flipFollow; vm.saveSettings() }
             ChunkyButton(stringResource(R.string.save), Orange, Modifier.fillMaxWidth()) { vm.saveSettings() }
         }

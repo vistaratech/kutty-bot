@@ -8,6 +8,7 @@ import android.net.Uri
 import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,6 +83,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     var flipFollow by mutableStateOf(settings.flipFollow)
     var aiOff by mutableStateOf(settings.aiOff)
         private set
+    var aiTier by mutableStateOf(settings.aiTier)
+    var voiceRate by mutableFloatStateOf(settings.voiceRate)
     var kidsMode by mutableStateOf(settings.kidsMode)
     var advanced by mutableStateOf(settings.advanced)
 
@@ -199,7 +202,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val builtIn = usingBuiltInKey
         ai.provider = if (builtIn) AiProvider.GEMINI else provider
         ai.apiKey = if (builtIn) builtInKey else apiKey
-        ai.model = model; ai.robotName = robotName
+        ai.model = model; ai.robotName = robotName; ai.tier = aiTier
         ai.ownerName = ownerName; ai.lang = lang; ai.kidsMode = kidsMode
     }
 
@@ -210,6 +213,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         settings.provider = provider; settings.model = model.trim()
         if (apiKey != settings.apiKey) settings.apiKey = apiKey
         settings.greet = greet; settings.flipFollow = flipFollow; settings.kidsMode = kidsMode; settings.advanced = advanced
+        settings.aiTier = aiTier; settings.voiceRate = voiceRate
+        voice.rate = voiceRate
         tracker.flipX = flipFollow
         applyAi()
     }
@@ -326,6 +331,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             val r = ai.ask("Say hello to me in one short, friendly sentence.", remember = false)
             aiTesting = false
             aiTestResult = r.error?.let { aiErrorText(it) } ?: str(R.string.ai_test_ok, robotName, r.text)
+            if (r.error == null) say(r.text)   // so the voice speed can be heard too
         }
     }
 
@@ -575,7 +581,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         robotName = settings.robotName; ownerName = settings.ownerName; eyeColor = settings.eyeColor; faceArea = settings.faceArea
         provider = settings.provider; apiKey = ""; model = settings.model
         greet = settings.greet; flipFollow = settings.flipFollow; kidsMode = settings.kidsMode; advanced = settings.advanced
-        aiOff = settings.aiOff
+        aiOff = settings.aiOff; aiTier = settings.aiTier; voiceRate = settings.voiceRate; voice.rate = voiceRate
         reminders = emptyList()
         applyAi()
         screen = Screen.ONBOARD

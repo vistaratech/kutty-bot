@@ -38,7 +38,7 @@ class KuttyApp : Application() {
         CrashLog.install(this)
         settings = Settings(this)
         robot = RobotBle(this, settings)
-        voice = Voice(this).also { it.lang = settings.lang }
+        voice = Voice(this).also { it.lang = settings.lang; it.rate = settings.voiceRate }
         tracker = FaceTracker(this)
         reminders = ReminderStore(this)
         scope.launch {

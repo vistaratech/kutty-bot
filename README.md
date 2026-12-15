@@ -1,91 +1,101 @@
 # Kutty Bot
 
-Phone-a face-aa vechu, rendu wheel-la thaane balance pannura desk robot. Phone-a eduthaa remote, games, block coding, AI assistant ellaam adhuleye. App 4 language-la varum: English, Tamil (Tanglish), हिन्दी, Español.
+A desk robot that balances on two wheels, with a phone as its face. Take the phone out and it becomes the remote, with games, block coding and an AI assistant. The app speaks four languages: English, Tamil (Tanglish), हिन्दी and Español.
 
-## Ulla enna irukku
+## What's in the repo
 
-- `app/`: Android app source (APK build pannanum, keezha paarunga)
-- `firmware/KuttyBot/KuttyBot.ino`: ESP32-C3 code (balance, BLE, tricks, owner code, OTA update)
-- `docs/WIRING.md`: wiring diagram, pin table
-- `docs/PRODUCT.md`: product-ah vikka innum enna pannanum (hardware, certification, backend)
-- `tools/bundle-firmware.ps1`: firmware-a app-kulla podum (app-la irundhe robot update panna)
-- `CLAUDE.md`: Claude Code-ku build instructions
+- `app/`: Android app source (build the APK, see below)
+- `firmware/KuttyBot/KuttyBot.ino`: ESP32-C3 code (balancing, BLE, tricks, owner code, over-the-air updates)
+- `docs/WIRING.md`: wiring diagram and pin table
+- `docs/PRODUCT.md`: what is still needed to sell it as a product (hardware, certification, backend)
+- `tools/bundle-firmware.ps1`: puts the firmware inside the app, so robots can be updated from the app
+- `cad/`: 3D print files for the pod
+- `CLAUDE.md`: build instructions for Claude Code
 
-## 1. APK build (Claude Code vechu)
+## 1. Build the APK (with Claude Code)
 
-1. Indha folder-a unga PC-la unzip pannunga.
-2. Claude Code-a indha folder-la open pannunga.
-3. Indha message-a type pannunga: **"CLAUDE.md padichu, Android SDK setup panni APK build pannu"**
-4. `app-debug.apk` file ready aagum. Adha phone-ku anuppi install pannunga.
+1. Unzip this folder on your PC.
+2. Open Claude Code in this folder.
+3. Type: **"Read CLAUDE.md, set up the Android SDK and build the APK"**
+4. You get `app-debug.apk`. Copy it to the phone and install it.
 
-## 2. Firmware upload (mudhal thadavai mattum USB)
+**Built-in AI key (optional).** To make the robot chat right after install, add a line `gemini.key=<your Gemini API key>` to `local.properties` before building. The file is git-ignored, so the key never goes to GitHub. Anyone who has that APK can pull the key out of it, so keep such builds to your own phones.
 
-1. Arduino IDE 2-la esp32 board package (3.x) install pannunga.
-2. Board **ESP32C3 Dev Module**-a select pannunga, "USB CDC On Boot" setting-a **Enabled**-aa vechu upload pannunga. Partition scheme default-laye irukkattum (OTA-ku idam irukku).
-3. Upload pannum podhu robot-oda rocker switch OFF-la irukkanum.
-4. Firmware 2.0 vandha apram USB thevai illa: **Settings › Robot firmware › Update** amuthunaa app-laye Bluetooth vazhiya update aagum (~2 nimisham).
+## 2. Flash the firmware (USB, first time only)
 
-Pazhaya firmware 1.x irukkura robot-um pudhu app-oda velai seiyum, aana Home-la "Pazhaya firmware" banner varum. Oru thadavai USB vazhiya 2.0 podunga.
+1. In Arduino IDE 2, install the esp32 board package (3.x).
+2. Select the board **ESP32C3 Dev Module**, set "USB CDC On Boot" to **Enabled**, and upload. Keep the default partition scheme (it has room for over-the-air updates).
+3. Keep the robot's rocker switch OFF while uploading.
+4. Once firmware 2.0 is on the robot, you don't need USB any more: **Settings › Robot firmware › Update** sends new firmware over Bluetooth (about 2 minutes).
 
-## 3. Mudhal thadavai setup
+A robot still on firmware 1.x works with the new app, but Home shows an "Old robot firmware" banner. Flash 2.0 over USB once.
 
-App-a mudhal thadavai open pannina setup wizard thaane varum:
+## 3. First-time setup
 
-1. Language choose pannunga.
-2. Robot-a on pannunga. List-la **KuttyBot-XXXX** (ovvoru robot-kum thani per) varum, tap pannunga. Bluetooth permission appo dhaan kekkum.
-3. Wheel test: Test L / Test R. Wheel munnadi suthanum; pinnadi suthuna Flip amuthunga.
-4. Calibration 3 step. Robot "ok" sonna dhaan adutha step-ku pogum.
-5. Robot per, unga per. Mudinjadhu!
+The first time you open the app, a setup wizard starts:
 
-Mudhalla **phone illaama, dummy weight vechu** Balance amuthi test pannunga. Apram phone vechu try pannunga. Aadikitte irundhaa Settings › Advanced settings › Balance tuning-la Kp-a kammi pannunga; mella vizhundhaa kootunga.
+1. Choose a language.
+2. Switch the robot on. It shows up in the list as **KuttyBot-XXXX** (every robot has its own name). Tap it. The app asks for Bluetooth permission at this point.
+3. Wheel test: tap Test L and Test R. Each wheel should turn forward. If one turns backward, tap its Flip button.
+4. Calibration in 3 steps. The app moves to the next step only when the robot confirms the current one.
+5. Robot name and your name. Done.
 
-## Owner code (unga robot, unga phone mattum)
+Test balancing **without the phone first, using a dummy weight**, then try it with the phone. If it shakes, lower Kp in Settings › Advanced settings › Balance tuning. If it falls over slowly, raise Kp.
 
-- Mudhalla connect aagura phone dhaan robot-oda **owner**. Robot oru secret owner code-a save pannum.
-- Pakkathu veetu phone connect panna try pannina robot ottaadhu, disconnect pannidum.
-- Oru neram-la oru phone dhaan connect aagum.
-- Rendaavadhu phone-la ottanuma? Owner phone-la **Settings › Owner code**-a paathu, andha phone-la type pannunga.
-- Code marandhutteengala? Robot-a **thalaikeezha (wheel mela)** vechu switch on pannunga, 3 second asaiyaama vechirunga. Wheel oru thadavai thudikkum. Adutha connect aagura phone pudhu owner.
+## Owner code (your robot, your phone)
+
+- The first phone that connects becomes the robot's **owner**. The robot saves a secret owner code.
+- If another phone tries to connect, the robot refuses it and disconnects.
+- Only one phone can be connected at a time.
+- To drive it from a second phone, read the code on the owner's phone under **Settings › Owner code** and type it on the second phone.
+- Lost the code? Switch the robot on while it is **upside down (wheels up)** and keep it still for 3 seconds. The wheels twitch once, and the next phone that connects becomes the new owner.
 
 ## Face mode
 
-- Face screen-la **tap = pesu**, **amuthi pidi = menu**.
-- 5 nimisham yaarum vilayaadalana robot thoongidum; tap pannina ezhundhudum.
-- Vizhundhaa "Aiyo!" nu sollum, battery kammi-na sollum.
+- On the face screen, **tap = talk**, **press and hold = menu**.
+- If nobody plays for 5 minutes, the robot falls asleep. A tap wakes it up.
+- It says "Oops!" when it falls over, and tells you when the battery is low.
+
+## AI chat
+
+- With a Gemini or Claude key, the robot answers anything in your language and can move when you ask (for example "dance for me").
+- Settings › AI brain: pick Claude or Gemini, paste your key, leave Model empty for the default, and tap **Save & test**.
+- If the APK was built with a built-in key, chat works without this step. Tap **Off** to turn the AI off.
+- Answers written by the AI carry an **AI** tag. **Kids mode** (on by default) keeps answers child-friendly.
 
 ## Voice commands
 
-| Tanglish | English | हिन्दी | Español | Robot pannum |
+| Tanglish | English | हिन्दी | Español | The robot |
 |---|---|---|---|---|
-| munnadi po / pinnadi po | go forward / go back | आगे चलो / पीछे | adelante / atrás | nagarum |
-| left / right | turn left / turn right | बाएँ / दाएँ | izquierda / derecha | thirumbum |
-| niruthu / stop | stop | रुको | para / detente | nikkum |
-| suthu, dance aadu, thalai aattu | spin, dance, nod | घूमो, नाचो | gira, baila | tricks |
-| thoongu / love / kobam | sleep / love / angry | सो जाओ / प्यार / गुस्सा | duerme / amor | mood maarum |
-| time enna / oru joke sollu | what time is it / joke | कितने बजे / चुटकुला | qué hora / chiste | pesum |
-| 10 minute timer | 10 minute timer | 10 मिनट टाइमर | temporizador 10 | focus timer |
-| Claude open pannu | open Claude | Claude खोलो | abre Claude | andha app open aagum |
-| vera edhaavadhu | anything else | कुछ और | otra cosa | AI key irundhaa robot-ae answer pannum (venumna move-um pannum) |
+| munnadi po / pinnadi po | go forward / go back | आगे चलो / पीछे | adelante / atrás | moves |
+| left / right | turn left / turn right | बाएँ / दाएँ | izquierda / derecha | turns |
+| niruthu / stop | stop | रुको | para / detente | stops |
+| suthu, dance aadu, thalai aattu | spin, dance, nod | घूमो, नाचो | gira, baila | does a trick |
+| thoongu / love / kobam | sleep / love / angry | सो जाओ / प्यार / गुस्सा | duerme / amor | changes mood |
+| time enna / oru joke sollu | what time is it / tell me a joke | कितने बजे / चुटकुला | qué hora / chiste | talks |
+| 10 minute timer | 10 minute timer | 10 मिनट टाइमर | temporizador 10 | starts a focus timer |
+| Claude open pannu | open Claude | Claude खोलो | abre Claude | opens that app |
+| anything else | anything else | कुछ और | otra cosa | answers with the AI (and moves if you asked) |
 
-English words ella language-layum velai seiyum.
+English words work in every language.
 
-## Pudhu features
+## Features
 
-- **Code**: block vechu program (Munnadi, Suthu, Dance, Sollu, Wait…), Odu amuthunaa robot onnu onna pannum. Kuzhandhaigalukku coding.
-- **Dance party**: mic-la paattu beat kettu adhukku aadum. Mic venaam-na pazhaya dance routine.
-- **Desk agent**: focus timer (5/15/25/45 min), daily reminders (phone restart aanaalum irukkum, correct time-ku adikkum), desk-la ukkaandhaa Vanakkam (camera, neenga on pannina mattum).
-- **Kids mode** (default ON): AI badhil kuzhandhaigalukku yetha maadhiri. AI ezhudhina badhil-la "AI" tag irukkum.
+- **Code**: build a program from blocks (Forward, Spin, Dance, Say, Wait…) and tap Run. The robot does them one by one. Coding for kids.
+- **Dance party**: listens to music through the mic and dances to the beat. Without the mic it does its built-in dance routine.
+- **Desk agent**: focus timer (5/15/25/45 min) and daily reminders. Reminders survive a phone restart and ring on time. The robot can also say hello when you sit down at your desk (uses the camera, only if you switch it on).
+- **Follow me, Peekaboo, Simon says**: camera and memory games.
 
 ## Privacy
 
-- Face tracking phone-laye nadakkum, video engeyum pogaadhu. Camera neenga on pannina mattum.
-- AI key phone-la encrypt panni save aagum, Google backup-ku pogaadhu.
-- Settings › Privacy › **En data ellaam azhi** amuthunaa ellaam poidum.
-- App crash aanaa report phone-laye irukkum; Settings-la irundhu neengale share pannalaam. Edhuvum thaana upload aagaadhu.
+- Face tracking runs on the phone. No video leaves it. The camera is used only when you switch on a feature that needs it.
+- Your AI key is stored encrypted on the phone and is not included in Google backups.
+- Settings › Privacy › **Delete all my data** removes everything the app stored.
+- If the app crashes, the report stays on the phone. You can share it from Settings yourself. Nothing is uploaded automatically.
 
 ## Safety
 
-- DC-DC module-a multimeter vechu 5 V-nu check pannama ESP32-la connect pannaadheenga.
-- Battery 6.4 V-ku keezha pona robot thaane nikkum (low battery).
-- Charge panna left USB-C port (2S charger) use pannunga. ESP32 USB code upload-ku mattum dhaan.
-- Firmware hang aanaa watchdog chip-a reset pannum, motor nikkum.
+- Check with a multimeter that the DC-DC module gives 5 V before connecting it to the ESP32.
+- The robot stops by itself when the battery drops below 6.4 V (low battery).
+- Charge through the left USB-C port (2S charger). The ESP32's USB port is only for uploading code.
+- If the firmware ever hangs, a watchdog resets the chip and the motors stop.

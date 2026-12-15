@@ -223,6 +223,13 @@
     <string name="ai_test_ok">Works! %1$s says: %2$s</string>
     <string name="ai_test_no_key">Choose Claude or Gemini and paste your API key first.</string>
     <string name="settings_ai_builtin">Using the built-in Gemini key, so I can chat right away. Paste your own key to use yours.</string>
+    <string name="ai_tier_label">Answer quality</string>
+    <string name="ai_tier_fast">Fast</string>
+    <string name="ai_tier_smart">Smart</string>
+    <string name="ai_tier_best">Best</string>
+    <string name="ai_tier_help">Fast answers in about 2 seconds. Smart and Best know more but take longer, and Best (Pro) needs a paid Gemini plan. If a model is busy, the robot switches to a faster one by itself.</string>
+    <string name="settings_voice_speed">Voice speed</string>
+    <string name="settings_voice_test">Hear the voice</string>
     <string name="settings_ai_cost">Your key is stored encrypted on this phone only. Each answer is charged to your AI account.</string>
     <string name="settings_kids_mode">Kids mode (child-friendly answers)</string>
     <string name="settings_ai_disclosure">Answers marked AI are written by an AI model, not a person.</string>

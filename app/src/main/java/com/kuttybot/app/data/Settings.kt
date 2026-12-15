@@ -3,6 +3,7 @@ package com.kuttybot.app.data
 import android.content.Context
 import android.content.SharedPreferences
 import com.kuttybot.app.brain.AiProvider
+import com.kuttybot.app.brain.AiTier
 import com.kuttybot.app.i18n.Lang
 
 /**
@@ -53,6 +54,13 @@ class Settings(ctx: Context) {
     var model: String
         get() = str("model", "")
         set(v) = put { putString("model", v) }
+    var aiTier: AiTier
+        get() = runCatching { AiTier.valueOf(str("tier", "FAST")) }.getOrDefault(AiTier.FAST)
+        set(v) = put { putString("tier", v.name) }
+    /** Robot voice speed for text-to-speech (1.0 = the phone's normal speed). */
+    var voiceRate: Float
+        get() = p.getFloat("voiceRate", 1.15f)
+        set(v) = put { putFloat("voiceRate", v) }
     var greet: Boolean                       // camera greeting is opt-in
         get() = p.getBoolean("greet", false)
         set(v) = put { putBoolean("greet", v) }

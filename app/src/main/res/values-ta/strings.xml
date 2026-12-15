@@ -211,6 +211,13 @@
     <string name="ai_test_ok">Velai seiyudhu! %1$s solludhu: %2$s</string>
     <string name="ai_test_no_key">Mudhalla Claude illa Gemini choose panni API key paste pannunga.</string>
     <string name="settings_ai_builtin">Built-in Gemini key use aagudhu, adhanaala udane pesalaam. Unga sondha key venumna paste pannunga.</string>
+    <string name="ai_tier_label">Badhil quality</string>
+    <string name="ai_tier_fast">Fast</string>
+    <string name="ai_tier_smart">Smart</string>
+    <string name="ai_tier_best">Best</string>
+    <string name="ai_tier_help">Fast 2 second-la badhil sollum. Smart, Best-ku neraya theriyum aana konjam late aagum; Best (Pro)-ku paid Gemini plan venum. Model busy-ah irundhaa robot thaane fast model-ku maarum.</string>
+    <string name="settings_voice_speed">Pesura speed</string>
+    <string name="settings_voice_test">Voice-a kelu</string>
     <string name="settings_ai_cost">Key unga phone-la mattum encrypt panni save aagum. Use panna panna unga AI account-la charge aagum.</string>
     <string name="settings_kids_mode">Kids mode (kuzhandhaigalukku yetha badhil)</string>
     <string name="settings_ai_disclosure">AI-nu mark panna badhil AI model ezhudhinadhu, manushan illa.</string>

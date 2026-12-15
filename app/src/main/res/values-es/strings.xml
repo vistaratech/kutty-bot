@@ -210,6 +210,13 @@
     <string name="ai_test_ok">¡Funciona! %1$s dice: %2$s</string>
     <string name="ai_test_no_key">Primero elige Claude o Gemini y pega tu clave API.</string>
     <string name="settings_ai_builtin">Se usa la clave de Gemini incluida, así que puedo hablar ya. Pega tu propia clave si quieres usar la tuya.</string>
+    <string name="ai_tier_label">Calidad de respuesta</string>
+    <string name="ai_tier_fast">Rápido</string>
+    <string name="ai_tier_smart">Listo</string>
+    <string name="ai_tier_best">Mejor</string>
+    <string name="ai_tier_help">Rápido responde en unos 2 segundos. Listo y Mejor saben más pero tardan más, y Mejor (Pro) necesita un plan de Gemini de pago. Si un modelo está ocupado, el robot pasa solo a uno más rápido.</string>
+    <string name="settings_voice_speed">Velocidad de la voz</string>
+    <string name="settings_voice_test">Escuchar la voz</string>
     <string name="settings_ai_cost">Tu clave se guarda cifrada solo en este teléfono. Cada respuesta se cobra en tu cuenta de IA.</string>
     <string name="settings_kids_mode">Modo niños (respuestas aptas para niños)</string>
     <string name="settings_ai_disclosure">Las respuestas marcadas IA las escribe un modelo de IA, no una persona.</string>
