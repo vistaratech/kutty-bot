@@ -11,7 +11,7 @@
                                                         |-- DRV8833 VM
                                                         |-- Mini-360 IN+  (set to 5.0 V BEFORE connecting!)
                                                         |-- 220 uF / 16 V cap (+)
-                                                        '-- 100k --+-- GPIO3 (battery sense)
+                                                        '-- 100k --+-- GPIO1 (battery sense, optional)
                                                                    '-- 33k -- GND
        Mini-360 OUT+ (5.0 V) --> ESP32-C3 "5V" pin
        ESP32-C3 "3V3" -------> MPU6050 VCC
@@ -24,18 +24,25 @@
 
 ## Signals
 
+Firmware 2.0.1 and later. DRV8833 boards label the inputs either IN1–IN4 or AIN1/AIN2/BIN1/BIN2; both are listed.
+
 | From | To | Notes |
 |---|---|---|
-| ESP32 GPIO5 | DRV8833 AIN1 | left motor |
-| ESP32 GPIO6 | DRV8833 AIN2 | left motor |
-| ESP32 GPIO7 | DRV8833 BIN1 | right motor |
-| ESP32 GPIO10 | DRV8833 BIN2 | right motor |
-| DRV8833 AOUT1/AOUT2 | left TT motor | |
-| DRV8833 BOUT1/BOUT2 | right TT motor | |
+| ESP32 GPIO3 | DRV8833 IN1 (AIN1) | left motor |
+| ESP32 GPIO4 | DRV8833 IN2 (AIN2) | left motor |
+| ESP32 GPIO5 | DRV8833 IN3 (BIN1) | right motor |
+| ESP32 GPIO6 | DRV8833 IN4 (BIN2) | right motor |
+| DRV8833 OUT1/OUT2 (AOUT1/AOUT2) | left TT motor | |
+| DRV8833 OUT3/OUT4 (BOUT1/BOUT2) | right TT motor | |
+| DRV8833 VM | switched battery + (or ESP32 5V pin when testing on USB) | |
 | DRV8833 EEP / nSLEEP (if your board has it) | 3V3 | enables the driver |
-| ESP32 GPIO8 | MPU6050 SDA | |
-| ESP32 GPIO9 | MPU6050 SCL | |
-| ESP32 GPIO3 | divider mid point | battery voltage |
+| ESP32 GPIO7 | MPU6050 SDA or SCL | either way round: the firmware finds the order |
+| ESP32 GPIO10 | MPU6050 SCL or SDA | |
+| ESP32 GPIO1 | divider mid point | optional battery voltage; then set `PIN_VBAT = 1` in the firmware |
+
+- **Without the 100k/33k divider:** leave GPIO1 unconnected. The firmware does not measure the battery (`PIN_VBAT = -1`), so the app shows `--%` and the robot does not stop by itself on low battery. The BMS still cuts off an empty pack.
+- **Testing on USB only (no battery yet):** power the ESP32 from a 5 V phone charger over USB-C and feed DRV8833 VM from the ESP32 5V pin. Motors run slower; good for the app, wheel test and calibration, not for balancing.
+- **Test L spins the right wheel?** Swap the two motor plugs (OUT1/OUT2 ↔ OUT3/OUT4).
 
 - **No header pins:** solder the wires directly to the ESP32 and MPU6050 pads. Header pins will hit the deck and the cells.
 - **Motor noise:** a 0.1 uF ceramic cap across each motor's terminals helps keep resets and IMU noise away.

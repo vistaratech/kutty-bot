@@ -143,7 +143,7 @@ fun FaceScreen(vm: AppViewModel) {
         // tiny status strip at the top (robot battery / connection)
         val link = telem.at != 0L && System.currentTimeMillis() - telem.at < 3000
         Text(
-            if (link) "${vm.robotName.uppercase()}  ${telem.batteryPct}%" else vm.robotName.uppercase(),
+            if (link && telem.vbat > 0) "${vm.robotName.uppercase()}  ${telem.batteryPct}%" else vm.robotName.uppercase(),
             style = T.label.copy(color = Color(0xFF8C7F70), fontSize = 12.sp),
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 14.dp)
         )

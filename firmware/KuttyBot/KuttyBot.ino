@@ -5,11 +5,11 @@
   Arduino IDE: board "ESP32C3 Dev Module", USB CDC On Boot = Enabled.
   Works with esp32 Arduino core 3.x. Default partition scheme (has OTA slots).
 
-  Pins
-    DRV8833  AIN1 = GPIO5, AIN2 = GPIO6   (left motor)
-             BIN1 = GPIO7, BIN2 = GPIO10  (right motor)
-    MPU6050  SDA = GPIO8, SCL = GPIO9
-    Battery  GPIO3  <- 100k / 33k divider from battery + (after the switch)
+  Pins (DRV8833 boards label the inputs IN1..IN4 or AIN1/AIN2/BIN1/BIN2)
+    DRV8833  IN1 = GPIO3, IN2 = GPIO4   (left motor, OUT1/OUT2)
+             IN3 = GPIO5, IN4 = GPIO6   (right motor, OUT3/OUT4)
+    MPU6050  SDA/SCL on GPIO7 and GPIO10 (either order: the firmware tries both)
+    Battery  off by default. With a 100k / 33k divider from battery + on GPIO1, set PIN_VBAT = 1.
 
   BLE protocol v2 (Nordic UART style service, text commands, one per write)
     Advertised name: "KuttyBot-XXXX" (XXXX = last two MAC bytes), so every robot is unique.
@@ -51,12 +51,13 @@
 #include <BLEUtils.h>
 #include <BLE2902.h>
 
-#define FW_VERSION "2.0.0"
+#define FW_VERSION "2.0.1"
 #define PROTOCOL 2
 
 // ---------------- pins ----------------
-static const int PIN_AIN1 = 5, PIN_AIN2 = 6, PIN_BIN1 = 7, PIN_BIN2 = 10;
-static const int PIN_SDA = 8, PIN_SCL = 9, PIN_VBAT = 3;
+static const int PIN_AIN1 = 3, PIN_AIN2 = 4, PIN_BIN1 = 5, PIN_BIN2 = 6;   // IN1, IN2, IN3, IN4
+static const int PIN_SDA = 7, PIN_SCL = 10;
+static const int PIN_VBAT = -1;   // -1 = no battery sense wired (no low-battery stop); 1 = divider on GPIO1
 static const int PWM_FREQ = 20000, PWM_BITS = 10, PWM_MAX = 1023;
 
 // ---------------- BLE ----------------
@@ -99,7 +100,7 @@ float angle = 0, gyroRate = 0, gyroBias[3] = {0, 0, 0};
 float accRaw[3], gyrRaw[3];
 float u = 0, ulp = 0, uInt = 0, setpoint = 0;
 float driveS = 0, driveT = 0; uint32_t lastDriveMs = 0;
-float vbat = 7.4f; int lowBatCount = 0;
+float vbat = PIN_VBAT >= 0 ? 7.4f : 0.0f; int lowBatCount = 0;   // 0 V = "not measured" for the app
 uint32_t stateSince = 0, satSince = 0; int falls = 0, standTries = 0;
 float cal1[3] = {0, 0, 1};
 float gInt[3] = {0, 0, 0}; bool calRec = false;   // gyro integral between C1 and C2 (gives the gyro sign)
@@ -138,8 +139,9 @@ static void motors(float l, float r, bool off = false) {
 
 // ---------------- MPU6050 (raw registers, no library) ----------------
 static void mpuWrite(uint8_t reg, uint8_t val) { Wire.beginTransmission(0x68); Wire.write(reg); Wire.write(val); Wire.endTransmission(); }
-static bool mpuInit() {
-  Wire.begin(PIN_SDA, PIN_SCL); Wire.setClock(400000);
+static bool mpuInitOn(int sda, int scl) {
+  Wire.end();
+  Wire.begin(sda, scl); Wire.setClock(400000);
   mpuWrite(0x6B, 0x00);   // wake
   delay(50);
   mpuWrite(0x1A, 0x03);   // DLPF ~44 Hz
@@ -147,6 +149,12 @@ static bool mpuInit() {
   mpuWrite(0x1C, 0x00);   // accel +-2 g
   Wire.beginTransmission(0x68); Wire.write(0x75); Wire.endTransmission(false);
   Wire.requestFrom(0x68, 1); return Wire.available() && Wire.read() != 0xFF;
+}
+// SDA and SCL are easy to swap when wiring, so try both orders.
+static bool mpuInit() {
+  if (mpuInitOn(PIN_SDA, PIN_SCL)) { Serial.printf("MPU6050 found: SDA=GPIO%d SCL=GPIO%d\n", PIN_SDA, PIN_SCL); return true; }
+  if (mpuInitOn(PIN_SCL, PIN_SDA)) { Serial.printf("MPU6050 found: SDA=GPIO%d SCL=GPIO%d\n", PIN_SCL, PIN_SDA); return true; }
+  return false;
 }
 static bool mpuRead() {
   Wire.beginTransmission(0x68); Wire.write(0x3B);
@@ -439,9 +447,11 @@ void loop() {
   angle = 0.996f * (angle + gyroRate * dt) + 0.004f * accAngle();
 
   // battery (filtered), cutoff 6.4 V
-  float vb = analogReadMilliVolts(PIN_VBAT) * (133.0f / 33.0f) / 1000.0f;
-  vbat += (vb - vbat) * 0.002f;
-  if (vbat < 6.4f && vbat > 3.0f) { if (++lowBatCount > 400 && state != ST_LOWBAT) setState(ST_LOWBAT); } else lowBatCount = 0;
+  if (PIN_VBAT >= 0) {
+    float vb = analogReadMilliVolts(PIN_VBAT) * (133.0f / 33.0f) / 1000.0f;
+    vbat += (vb - vbat) * 0.002f;
+    if (vbat < 6.4f && vbat > 3.0f) { if (++lowBatCount > 400 && state != ST_LOWBAT) setState(ST_LOWBAT); } else lowBatCount = 0;
+  }
 
   // drive command timeout (phone disconnected = stop moving, keep balancing)
   if (millis() - lastDriveMs > 500) { driveS = 0; driveT = 0; }

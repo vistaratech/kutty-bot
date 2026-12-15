@@ -71,7 +71,7 @@ fun SettingsScreen(vm: AppViewModel) {
             Text(stringResource(R.string.settings_connection), style = T.label)
             Text(
                 when (conn) {
-                    Conn.CONNECTED -> stringResource(R.string.settings_conn_connected, vm.robot.robotName, stateLabel(t.state), "%.2f".format(t.vbat))
+                    Conn.CONNECTED -> stringResource(R.string.settings_conn_connected, vm.robot.robotName, stateLabel(t.state), if (t.vbat > 0) "%.2f".format(t.vbat) else "--")
                     Conn.SCANNING -> stringResource(R.string.settings_conn_scanning, vm.robot.robotName)
                     Conn.CONNECTING -> stringResource(R.string.conn_connecting)
                     Conn.LOCKED -> stringResource(R.string.conn_locked)
