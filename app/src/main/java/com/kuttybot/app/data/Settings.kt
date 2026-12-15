@@ -59,6 +59,10 @@ class Settings(ctx: Context) {
     var flipFollow: Boolean
         get() = p.getBoolean("flip", false)
         set(v) = put { putBoolean("flip", v) }
+    /** The user tapped "Off" for the AI brain (so the built-in key is not used either). */
+    var aiOff: Boolean
+        get() = p.getBoolean("aiOff", false)
+        set(v) = put { putBoolean("aiOff", v) }
     var kidsMode: Boolean
         get() = p.getBoolean("kids", true)
         set(v) = put { putBoolean("kids", v) }

@@ -2,7 +2,10 @@ package com.kuttybot.app
 
 import com.kuttybot.app.agent.Reminder
 import com.kuttybot.app.brain.Action
+import com.kuttybot.app.brain.AiError
 import com.kuttybot.app.brain.AiTags
+import com.kuttybot.app.brain.ApiError
+import com.kuttybot.app.brain.aiErrorOf
 import com.kuttybot.app.brain.Moves
 import com.kuttybot.app.i18n.Lang
 import com.kuttybot.app.program.Block
@@ -70,6 +73,15 @@ class AiTagsTest {
         val (text, actions) = AiTags.extract("Boom [trick:explode]")
         assertEquals("Boom", text)
         assertTrue(actions.isEmpty())
+    }
+
+    @Test fun errorsSayWhatToFix() {
+        assertEquals(AiError.KEY, aiErrorOf(ApiError(400, "{\"message\": \"API key not valid. Please pass a valid API key.\"}")))
+        assertEquals(AiError.KEY, aiErrorOf(ApiError(403, "")))
+        assertEquals(AiError.MODEL, aiErrorOf(ApiError(404, "models/gemini-2.5-flash is no longer available")))
+        assertEquals(AiError.BUSY, aiErrorOf(ApiError(503, "high demand")))
+        assertEquals(AiError.BUSY, aiErrorOf(ApiError(429, "quota")))
+        assertEquals(AiError.NETWORK, aiErrorOf(java.net.UnknownHostException("no internet")))
     }
 
     @Test fun plainReplyUntouched() {

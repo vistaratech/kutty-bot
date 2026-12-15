@@ -19,6 +19,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -58,6 +59,8 @@ fun SettingsScreen(vm: AppViewModel) {
     var confirmDelete by remember { mutableStateOf(false) }
     var crash by remember { mutableStateOf(CrashLog.read(ctx)) }
     val pickBin = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { vm.updateFromFile(it) } }
+    // leaving Settings any way (bottom bar, back, Home) saves what was typed
+    DisposableEffect(Unit) { onDispose { vm.saveSettings() } }
 
     ScreenFrame(vm, Screen.SETTINGS) {
         Header(stringResource(R.string.settings_title), { vm.saveSettings(); vm.screen = Screen.HOME })
@@ -138,11 +141,15 @@ fun SettingsScreen(vm: AppViewModel) {
             Text(stringResource(R.string.settings_ai), style = T.label)
             ChipRow(
                 listOf(AiProvider.NONE to stringResource(R.string.off), AiProvider.CLAUDE to "Claude", AiProvider.GEMINI to "Gemini"),
-                vm.provider
-            ) { vm.provider = it; vm.saveSettings() }
-            if (vm.provider != AiProvider.NONE) {
-                KField(stringResource(R.string.settings_api_key), vm.apiKey, secret = true) { vm.apiKey = it }
-                KField(stringResource(R.string.settings_model), vm.model) { vm.model = it }
+                vm.shownProvider
+            ) { vm.pickProvider(it) }
+            if (vm.shownProvider != AiProvider.NONE) {
+                if (vm.usingBuiltInKey) Text(stringResource(R.string.settings_ai_builtin), style = T.small.copy(color = Good))
+                // applied at once, so the robot can use the key even if Save is never tapped
+                KField(stringResource(R.string.settings_api_key), vm.apiKey, secret = true) { vm.apiKey = it.trim(); vm.applyAi() }
+                KField(stringResource(R.string.settings_model), vm.model) { vm.model = it; vm.applyAi() }
+                ChunkyButton(stringResource(R.string.settings_ai_test), Orange, Modifier.fillMaxWidth(), enabled = !vm.aiTesting) { vm.testAi() }
+                vm.aiTestResult?.let { Text(it, style = T.bodyBold) }
                 Text(stringResource(R.string.settings_ai_cost), style = T.small.copy(color = InkSoft))
             }
             CheckRow(stringResource(R.string.settings_kids_mode), vm.kidsMode) { vm.kidsMode = !vm.kidsMode; vm.saveSettings() }

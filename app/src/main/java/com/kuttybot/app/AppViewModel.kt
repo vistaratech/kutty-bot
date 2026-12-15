@@ -20,6 +20,8 @@ import com.kuttybot.app.agent.Reminder
 import com.kuttybot.app.brain.Action
 import com.kuttybot.app.brain.AiApp
 import com.kuttybot.app.brain.AiClient
+import com.kuttybot.app.brain.AiError
+import com.kuttybot.app.brain.AiProvider
 import com.kuttybot.app.brain.CommandParser
 import com.kuttybot.app.brain.Moves
 import com.kuttybot.app.i18n.Lang
@@ -78,6 +80,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     var model by mutableStateOf(settings.model)
     var greet by mutableStateOf(settings.greet)
     var flipFollow by mutableStateOf(settings.flipFollow)
+    var aiOff by mutableStateOf(settings.aiOff)
+        private set
     var kidsMode by mutableStateOf(settings.kidsMode)
     var advanced by mutableStateOf(settings.advanced)
 
@@ -91,6 +95,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     var thinking by mutableStateOf(false)
     var otaStatus by mutableStateOf<String?>(null)
     var showPicker by mutableStateOf(false)
+    var aiTesting by mutableStateOf(false)
+        private set
+    var aiTestResult by mutableStateOf<String?>(null)
+        private set
 
     // block coding
     val program = mutableStateListOf<Step>().apply { addAll(ProgramCodec.decode(settings.program)) }
@@ -170,8 +178,28 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ---------------- settings ----------------
+    /** Gemini key built into this APK (from local.properties), so the robot can chat without setup. */
+    private val builtInKey: String get() = BuildConfig.DEFAULT_GEMINI_KEY   // getter: safe to use from init {}
+
+    /** No own key, AI not switched off, and not Claude (Claude needs your own key). */
+    val usingBuiltInKey: Boolean
+        get() = apiKey.isBlank() && builtInKey.isNotEmpty() && !aiOff && provider != AiProvider.CLAUDE
+
+    /** What the AI chips show: Gemini when the built-in key is doing the talking. */
+    val shownProvider: AiProvider get() = if (usingBuiltInKey) AiProvider.GEMINI else provider
+
+    fun pickProvider(p: AiProvider) {
+        provider = p
+        aiOff = p == AiProvider.NONE
+        settings.aiOff = aiOff
+        saveSettings()
+    }
+
     fun applyAi() {
-        ai.provider = provider; ai.apiKey = apiKey; ai.model = model; ai.robotName = robotName
+        val builtIn = usingBuiltInKey
+        ai.provider = if (builtIn) AiProvider.GEMINI else provider
+        ai.apiKey = if (builtIn) builtInKey else apiKey
+        ai.model = model; ai.robotName = robotName
         ai.ownerName = ownerName; ai.lang = lang; ai.kidsMode = kidsMode
     }
 
@@ -272,7 +300,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val r = ai.ask(text)
             thinking = false
-            if (r.failed) { reply(str(R.string.reply_ai_error)); return@launch }
+            r.error?.let { e -> reply(aiErrorText(e)); return@launch }
             val words = r.text.ifBlank { if (r.actions.isEmpty()) str(R.string.reply_dont_know) else "" }
             if (words.isNotBlank()) { addChat(ChatMsg(false, words, ai = true)); say(words) }
             r.actions.forEach { runAiAction(it) }
@@ -280,6 +308,26 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun reply(text: String) { addChat(ChatMsg(false, text)); say(text) }
+
+    private fun aiErrorText(e: AiError) = str(when (e) {
+        AiError.KEY -> R.string.reply_ai_key_error
+        AiError.MODEL -> R.string.reply_ai_model_error
+        AiError.BUSY -> R.string.reply_ai_busy
+        AiError.NETWORK -> R.string.reply_ai_error
+    })
+
+    /** Settings > AI brain > Save & test: saves the key and asks the AI one short question. */
+    fun testAi() {
+        saveSettings()
+        if (!ai.enabled) { aiTestResult = str(R.string.ai_test_no_key); return }
+        aiTesting = true
+        aiTestResult = str(R.string.ai_test_running)
+        viewModelScope.launch {
+            val r = ai.ask("Say hello to me in one short, friendly sentence.", remember = false)
+            aiTesting = false
+            aiTestResult = r.error?.let { aiErrorText(it) } ?: str(R.string.ai_test_ok, robotName, r.text)
+        }
+    }
 
     private fun trickLine(n: String) = when (n) {
         "dance" -> str(R.string.trick_dance); "spin" -> str(R.string.trick_spin); "nod" -> str(R.string.trick_nod); else -> str(R.string.trick_other)
@@ -527,6 +575,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         robotName = settings.robotName; ownerName = settings.ownerName; eyeColor = settings.eyeColor; faceArea = settings.faceArea
         provider = settings.provider; apiKey = ""; model = settings.model
         greet = settings.greet; flipFollow = settings.flipFollow; kidsMode = settings.kidsMode; advanced = settings.advanced
+        aiOff = settings.aiOff
         reminders = emptyList()
         applyAi()
         screen = Screen.ONBOARD

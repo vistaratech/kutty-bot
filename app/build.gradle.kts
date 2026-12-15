@@ -17,6 +17,16 @@ val keystoreProps = Properties().apply {
 }
 val hasReleaseKey = !keystoreProps.isEmpty
 
+// Built-in Gemini key so the robot can chat out of the box: put "gemini.key=..." in local.properties
+// (git-ignored) or set KUTTY_GEMINI_KEY. Anyone who has the APK can pull the key out of it, so only use
+// this for your own phones; a store release should go through a server instead.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val defaultGeminiKey = (localProps.getProperty("gemini.key") ?: System.getenv("KUTTY_GEMINI_KEY") ?: "")
+    .trim().filter { it.isLetterOrDigit() || it in "._-" }
+
 android {
     namespace = "com.kuttybot.app"
     compileSdk = 36
@@ -27,6 +37,7 @@ android {
         targetSdk = 36
         versionCode = 2
         versionName = "2.0.0"
+        buildConfigField("String", "DEFAULT_GEMINI_KEY", "\"$defaultGeminiKey\"")
     }
 
     signingConfigs {

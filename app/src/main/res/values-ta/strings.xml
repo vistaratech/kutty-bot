@@ -206,6 +206,11 @@
     <string name="settings_ai">AI BRAIN (OPTIONAL)</string>
     <string name="settings_api_key">API key</string>
     <string name="settings_model">Model (kaali-na default)</string>
+    <string name="settings_ai_test">Save &amp; test</string>
+    <string name="ai_test_running">Key-a test panren…</string>
+    <string name="ai_test_ok">Velai seiyudhu! %1$s solludhu: %2$s</string>
+    <string name="ai_test_no_key">Mudhalla Claude illa Gemini choose panni API key paste pannunga.</string>
+    <string name="settings_ai_builtin">Built-in Gemini key use aagudhu, adhanaala udane pesalaam. Unga sondha key venumna paste pannunga.</string>
     <string name="settings_ai_cost">Key unga phone-la mattum encrypt panni save aagum. Use panna panna unga AI account-la charge aagum.</string>
     <string name="settings_kids_mode">Kids mode (kuzhandhaigalukku yetha badhil)</string>
     <string name="settings_ai_disclosure">AI-nu mark panna badhil AI model ezhudhinadhu, manushan illa.</string>
@@ -261,8 +266,11 @@
     <string name="reply_peekaboo">Peekaboo!</string>
     <string name="reply_peekaboo_start">Un face-a maraichu kaattu!</string>
     <string name="reply_dance_party">Dance party!</string>
-    <string name="reply_offer_ai_apps">Idhukku answer panna AI app-la kekkalaama?</string>
+    <string name="reply_offer_ai_apps">Idha pesa en AI brain venum. Settings › AI brain-la on pannunga, illa AI app open pannattuma?</string>
     <string name="reply_ai_error">Sorry, internet-la problem. Konjam kazhichu kelunga.</string>
+    <string name="reply_ai_key_error">En AI key velai seiyala. Settings-la check pannunga.</string>
+    <string name="reply_ai_model_error">Andha AI model ippo illa. Settings-la Model-a kaali pannunga, default use aagum.</string>
+    <string name="reply_ai_busy">En AI brain ippo busy. Oru nimisham kazhichu kelunga.</string>
     <string name="reply_dont_know">Hmm, theriyala.</string>
     <string name="reply_no_speech">Indha phone-la speech service illa. Type pannunga.</string>
     <string name="reply_fell">Aiyo! Vizhundhutten.</string>

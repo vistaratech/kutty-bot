@@ -218,6 +218,11 @@
     <string name="settings_ai">AI BRAIN (OPTIONAL)</string>
     <string name="settings_api_key">API key</string>
     <string name="settings_model">Model (empty = default)</string>
+    <string name="settings_ai_test">Save &amp; test</string>
+    <string name="ai_test_running">Testing the key…</string>
+    <string name="ai_test_ok">Works! %1$s says: %2$s</string>
+    <string name="ai_test_no_key">Choose Claude or Gemini and paste your API key first.</string>
+    <string name="settings_ai_builtin">Using the built-in Gemini key, so I can chat right away. Paste your own key to use yours.</string>
     <string name="settings_ai_cost">Your key is stored encrypted on this phone only. Each answer is charged to your AI account.</string>
     <string name="settings_kids_mode">Kids mode (child-friendly answers)</string>
     <string name="settings_ai_disclosure">Answers marked AI are written by an AI model, not a person.</string>
@@ -277,8 +282,11 @@
     <string name="reply_peekaboo">Peekaboo!</string>
     <string name="reply_peekaboo_start">Hide your face!</string>
     <string name="reply_dance_party">Dance party!</string>
-    <string name="reply_offer_ai_apps">Shall I open an AI app for that?</string>
+    <string name="reply_offer_ai_apps">I need my AI brain to chat about that. Turn it on in Settings › AI brain, or shall I open an AI app?</string>
     <string name="reply_ai_error">Sorry, I could not reach my brain. Check the internet.</string>
+    <string name="reply_ai_key_error">My AI key does not work. Please check it in Settings.</string>
+    <string name="reply_ai_model_error">That AI model is not available. Clear the Model field in Settings to use the default.</string>
+    <string name="reply_ai_busy">My AI brain is busy right now. Ask me again in a minute.</string>
     <string name="reply_dont_know">Hmm, I don\'t know.</string>
     <string name="reply_no_speech">This phone has no speech service. Please type instead.</string>
     <string name="reply_fell">Oops! I fell.</string>

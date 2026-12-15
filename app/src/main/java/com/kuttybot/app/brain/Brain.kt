@@ -135,7 +135,24 @@ object AiTags {
     }
 }
 
-data class AiReply(val text: String, val actions: List<Action>, val failed: Boolean)
+/** Why an AI answer failed, so the robot can say something useful instead of "internet problem". */
+enum class AiError { NETWORK, KEY, MODEL, BUSY }
+
+data class AiReply(val text: String, val actions: List<Action>, val error: AiError? = null) {
+    val failed: Boolean get() = error != null
+}
+
+class ApiError(val code: Int, val body: String) : RuntimeException("HTTP $code ${body.take(120)}")
+
+/** Maps an HTTP failure to what the user can do about it. Pure, unit tested. */
+fun aiErrorOf(e: Exception): AiError = when {
+    e !is ApiError -> AiError.NETWORK
+    e.code == 401 || e.code == 403 -> AiError.KEY
+    e.code == 400 && e.body.contains("API key", ignoreCase = true) -> AiError.KEY
+    e.code == 400 || e.code == 404 -> AiError.MODEL
+    e.code == 429 || e.code >= 500 -> AiError.BUSY
+    else -> AiError.NETWORK
+}
 
 /** Optional cloud brain: the robot answers in its own voice. Needs your own API key (Settings). */
 class AiClient {
@@ -148,6 +165,11 @@ class AiClient {
     var kidsMode: Boolean = true
 
     private val history = ArrayList<Pair<String, String>>()   // role, text
+
+    companion object {
+        /** Tried in order when the Model field is empty. Checked working on 2026-12-15. */
+        val GEMINI_DEFAULTS = listOf("gemini-flash-lite-latest", "gemini-3.5-flash-lite")
+    }
 
     val enabled: Boolean get() = provider != AiProvider.NONE && apiKey.isNotBlank()
 
@@ -170,13 +192,15 @@ class AiClient {
         append("If someone asks, say honestly that you are an AI robot.")
     }
 
-    suspend fun ask(text: String): AiReply = withContext(Dispatchers.IO) {
-        val snapshot = synchronized(history) {
+    /** [remember] = false for a one-off question (the Settings key test) that is not part of the chat. */
+    suspend fun ask(text: String, remember: Boolean = true): AiReply = withContext(Dispatchers.IO) {
+        val snapshot = if (!remember) listOf("user" to text) else synchronized(history) {
             history.add("user" to text)
             // keep it short and always start with the user (the APIs require that)
             while (history.size > 12 || history.firstOrNull()?.first == "assistant") history.removeAt(0)
             history.toList()
         }
+        var error: AiError? = null
         val raw = try {
             when (provider) {
                 AiProvider.CLAUDE -> claude(snapshot)
@@ -184,15 +208,16 @@ class AiClient {
                 AiProvider.NONE -> ""
             }
         } catch (e: Exception) {
+            error = aiErrorOf(e)
             null
         }
-        synchronized(history) {
+        if (remember) synchronized(history) {
             if (raw.isNullOrBlank()) { if (history.lastOrNull()?.first == "user") history.removeAt(history.size - 1) }
             else history.add("assistant" to raw)
         }
-        if (raw == null) return@withContext AiReply("", emptyList(), failed = true)
+        if (raw == null) return@withContext AiReply("", emptyList(), error ?: AiError.NETWORK)
         val (clean, actions) = AiTags.extract(raw)
-        AiReply(clean, actions, failed = false)
+        AiReply(clean, actions)
     }
 
     private fun post(url: String, headers: Map<String, String>, body: JSONObject): JSONObject {
@@ -206,7 +231,7 @@ class AiClient {
         val code = c.responseCode
         val stream = if (code in 200..299) c.inputStream else c.errorStream
         val text = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
-        if (code !in 200..299) throw RuntimeException("HTTP $code ${text.take(120)}")
+        if (code !in 200..299) throw ApiError(code, text)
         return JSONObject(text)
     }
 
@@ -241,12 +266,21 @@ class AiClient {
         val body = JSONObject()
             .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", system()))))
             .put("contents", contents)
-        val m = model.ifBlank { "gemini-2.5-flash" }
-        val res = post(
-            "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent",
-            mapOf("x-goog-api-key" to apiKey),
-            body
-        )
+        // Google retires pinned model names (gemini-2.5-flash is gone for new keys), so by default use the
+        // "latest" alias and fall back to a pinned one when the alias is busy or missing.
+        val candidates = if (model.isBlank()) GEMINI_DEFAULTS else listOf(model.trim())
+        var res: JSONObject? = null
+        var last: Exception? = null
+        for (m in candidates) {
+            try {
+                res = post("https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent", mapOf("x-goog-api-key" to apiKey), body)
+                break
+            } catch (e: ApiError) {
+                last = e
+                if (aiErrorOf(e) == AiError.KEY) throw e   // a wrong key is wrong for every model
+            }
+        }
+        if (res == null) throw last ?: ApiError(0, "")
         val parts = res.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: return ""
         val sb = StringBuilder()
         for (i in 0 until parts.length()) sb.append(parts.getJSONObject(i).optString("text"))
