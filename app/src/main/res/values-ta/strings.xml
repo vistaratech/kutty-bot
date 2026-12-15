@@ -163,6 +163,10 @@
     <string name="wheel_flip_l">Flip L</string>
     <string name="wheel_test_r">Test R</string>
     <string name="wheel_flip_r">Flip R</string>
+    <string name="robot_connect_first">Mudhalla robot-a connect pannunga (Home-la status card-a tap pannunga).</string>
+    <string name="cal_status_ok">Indha robot calibrate aagiyirukku.</string>
+    <string name="drive_need_cal">Innum calibrate aagala. Adhanaala tilt-ku wheel odaadhu, Balance-um velai seiyaadhu. Mudhalla calibrate pannunga.</string>
+    <string name="drive_go_calibrate">Calibrate pannu</string>
     <string name="cal_title">CALIBRATION (ORU THADAVAI)</string>
     <string name="cal_step1">1. Robot-a phone-oda nera (straight) pidinga, asaiyaama. Apram Next.</string>
     <string name="cal_step2">2. Ippo mella 20° munnadi saayunga (phone screen pakkam), pidichu vechunga. Apram Next.</string>

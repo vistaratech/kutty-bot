@@ -105,16 +105,19 @@ fun WheelTestCard(vm: AppViewModel) {
     var invL by remember { mutableIntStateOf(0) }
     var invR by remember { mutableIntStateOf(1) }
     LaunchedEffect(info) { info?.let { invL = it.invL; invR = it.invR } }
+    val conn by vm.robot.conn.collectAsState()
+    val on = conn == Conn.CONNECTED
     Card {
         Text(stringResource(R.string.wheel_title), style = T.label)
         Text(stringResource(R.string.wheel_help), style = T.small.copy(color = InkSoft))
+        if (!on) Text(stringResource(R.string.robot_connect_first), style = T.bodyBold.copy(color = Orange))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChunkyButton(stringResource(R.string.wheel_test_l), Paper, Modifier.weight(1f)) { vm.robot.send("W,L") }
-            ChunkyButton(stringResource(R.string.wheel_flip_l), Paper, Modifier.weight(1f)) { invL = 1 - invL; vm.robot.send("V,$invL,$invR") }
+            ChunkyButton(stringResource(R.string.wheel_test_l), Paper, Modifier.weight(1f), enabled = on) { vm.robot.send("W,L") }
+            ChunkyButton(stringResource(R.string.wheel_flip_l), Paper, Modifier.weight(1f), enabled = on) { invL = 1 - invL; vm.robot.send("V,$invL,$invR") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChunkyButton(stringResource(R.string.wheel_test_r), Paper, Modifier.weight(1f)) { vm.robot.send("W,R") }
-            ChunkyButton(stringResource(R.string.wheel_flip_r), Paper, Modifier.weight(1f)) { invR = 1 - invR; vm.robot.send("V,$invL,$invR") }
+            ChunkyButton(stringResource(R.string.wheel_test_r), Paper, Modifier.weight(1f), enabled = on) { vm.robot.send("W,R") }
+            ChunkyButton(stringResource(R.string.wheel_flip_r), Paper, Modifier.weight(1f), enabled = on) { invR = 1 - invR; vm.robot.send("V,$invL,$invR") }
         }
     }
 }
@@ -122,37 +125,47 @@ fun WheelTestCard(vm: AppViewModel) {
 /** Three steps. Moves on only when the robot confirms each one. */
 @Composable
 fun CalibrationCard(vm: AppViewModel) {
-    val reply by vm.robot.reply.collectAsState()
+    val conn by vm.robot.conn.collectAsState()
+    val info by vm.robot.info.collectAsState()
+    val on = conn == Conn.CONNECTED
     var step by remember { mutableIntStateOf(0) }
     var waiting by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<Int?>(null) }
-    LaunchedEffect(reply) {
-        if (!waiting) return@LaunchedEffect
-        when {
-            reply.startsWith("R,cal1,ok") -> { waiting = false; problem = null; step = 1 }
-            reply.startsWith("R,cal2,ok") -> { waiting = false; problem = null; step = 2 }
-            reply.startsWith("R,bp,") -> { waiting = false; problem = null; step = 3 }
-            reply == "R,cal,tilt_more" -> { waiting = false; problem = R.string.cal_reply_tilt_more }
-            reply == "R,cal,tilt_slower" -> { waiting = false; problem = R.string.cal_reply_tilt_slower; step = 0 }
-            reply == "R,cal,fail" -> { waiting = false; problem = R.string.cal_reply_fail }
+    // Listen to every robot line as an event: a second calibration gets the same "R,cal1,ok,..." text,
+    // which a StateFlow would swallow and leave the button stuck on "Measuring".
+    LaunchedEffect(Unit) {
+        vm.robot.incoming.collect { line ->
+            if (!waiting) return@collect
+            when {
+                line.startsWith("R,cal1,ok") -> { waiting = false; problem = null; step = 1 }
+                line.startsWith("R,cal2,ok") -> { waiting = false; problem = null; step = 2; vm.robot.send("Q") }
+                line.startsWith("R,bp,") -> { waiting = false; problem = null; step = 3; vm.robot.send("Q") }
+                line == "R,cal,tilt_more" -> { waiting = false; problem = R.string.cal_reply_tilt_more }
+                line == "R,cal,tilt_slower" -> { waiting = false; problem = R.string.cal_reply_tilt_slower; step = 0 }
+                line == "R,cal,fail" -> { waiting = false; problem = R.string.cal_reply_fail }
+            }
         }
     }
+    // the link dropped (robot rebooted, out of range): stop waiting for an answer that will not come
+    LaunchedEffect(on) { if (!on) waiting = false }
     val steps = listOf(R.string.cal_step1, R.string.cal_step2, R.string.cal_step3, R.string.cal_done)
     Card {
         Text(stringResource(R.string.cal_title), style = T.label)
+        if (info?.calibrated == true && step == 0) Text(stringResource(R.string.cal_status_ok), style = T.bodyBold.copy(color = Good))
         Text(stringResource(steps[step]), style = T.body)
         problem?.let { Text(stringResource(it), style = T.bodyBold.copy(color = Orange)) }
+        if (!on) Text(stringResource(R.string.robot_connect_first), style = T.bodyBold.copy(color = Orange))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val label = when { waiting -> R.string.cal_wait; step == 2 -> R.string.save; step == 3 -> R.string.cal_again; else -> R.string.next }
-            ChunkyButton(stringResource(label), Butter, Modifier.weight(1f), enabled = !waiting) {
+            ChunkyButton(stringResource(label), Butter, Modifier.weight(1f), enabled = on && !waiting) {
                 when (step) {
-                    0 -> { waiting = true; vm.robot.send("C1") }
-                    1 -> { waiting = true; vm.robot.send("C2") }
-                    2 -> { waiting = true; vm.robot.send("B") }
+                    0 -> { waiting = true; problem = null; vm.robot.send("C1") }
+                    1 -> { waiting = true; problem = null; vm.robot.send("C2") }
+                    2 -> { waiting = true; problem = null; vm.robot.send("B") }
                     else -> { step = 0; problem = null }
                 }
             }
-            ChunkyButton(stringResource(R.string.cal_auto_stand), Paper, Modifier.weight(1f)) { vm.robot.send("A,1") }
+            ChunkyButton(stringResource(R.string.cal_auto_stand), Paper, Modifier.weight(1f), enabled = on) { vm.robot.send("A,1") }
         }
         if (waiting) {
             Text(

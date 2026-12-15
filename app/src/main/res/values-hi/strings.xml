@@ -162,6 +162,10 @@
     <string name="wheel_flip_l">Flip L</string>
     <string name="wheel_test_r">टेस्ट R</string>
     <string name="wheel_flip_r">Flip R</string>
+    <string name="robot_connect_first">पहले रोबोट कनेक्ट करें (होम पर स्टेटस कार्ड टैप करें)।</string>
+    <string name="cal_status_ok">यह रोबोट कैलिब्रेट है।</string>
+    <string name="drive_need_cal">अभी कैलिब्रेट नहीं हुआ, इसलिए पहिये झुकाव पर नहीं चलेंगे और बैलेंस काम नहीं करेगा। पहले कैलिब्रेट करें।</string>
+    <string name="drive_go_calibrate">कैलिब्रेट करें</string>
     <string name="cal_title">कैलिब्रेशन (एक बार)</string>
     <string name="cal_step1">1. रोबोट को सीधा और स्थिर पकड़ें। फिर आगे दबाएँ।</string>
     <string name="cal_step2">2. अब धीरे से लगभग 20° आगे (स्क्रीन की ओर) झुकाएँ और पकड़े रहें। फिर आगे दबाएँ।</string>

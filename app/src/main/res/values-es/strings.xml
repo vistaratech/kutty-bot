@@ -162,6 +162,10 @@
     <string name="wheel_flip_l">Invertir I</string>
     <string name="wheel_test_r">Probar D</string>
     <string name="wheel_flip_r">Invertir D</string>
+    <string name="robot_connect_first">Primero conecta el robot (toca la tarjeta de estado en Inicio).</string>
+    <string name="cal_status_ok">Este robot está calibrado.</string>
+    <string name="drive_need_cal">Aún no está calibrado: las ruedas no siguen la inclinación y Equilibrar no hace nada. Calibra primero.</string>
+    <string name="drive_go_calibrate">Calibrar</string>
     <string name="cal_title">CALIBRACIÓN (UNA VEZ)</string>
     <string name="cal_step1">1. Sujeta el robot recto y quieto. Luego toca Siguiente.</string>
     <string name="cal_step2">2. Ahora inclínalo despacio unos 20° hacia delante (hacia la pantalla) y sujétalo. Luego toca Siguiente.</string>

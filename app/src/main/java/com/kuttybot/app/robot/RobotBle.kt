@@ -29,6 +29,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -88,6 +89,8 @@ class RobotBle(private val ctx: Context, private val settings: Settings) {
     private val _ota = MutableStateFlow<Float?>(null)
     val otaProgress: StateFlow<Float?> = _ota
     private val lines = MutableSharedFlow<String>(extraBufferCapacity = 64)
+    /** Every line from the robot as an event (unlike [reply], a repeat of the same text still arrives). */
+    val incoming: SharedFlow<String> get() = lines
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val main = Handler(Looper.getMainLooper())
@@ -394,7 +397,9 @@ class RobotBle(private val ctx: Context, private val settings: Settings) {
     // ---------------- owner code ----------------
     private fun startAuth() {
         val addr = address ?: return
-        val code = settings.ownerCode(addr) ?: Protocol.newOwnerCode()
+        // Save a new code BEFORE sending it: if the robot accepts it but its answer is lost (link drop,
+        // app closed), the phone still has the code next time instead of looking like a stranger.
+        val code = settings.ownerCode(addr) ?: Protocol.newOwnerCode().also { settings.setOwnerCode(addr, it) }
         pendingCode = code
         scope.launch { rx?.let { write(it, "H,$code".toByteArray(), true) } }
     }

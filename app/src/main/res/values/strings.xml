@@ -174,6 +174,10 @@
     <string name="wheel_flip_l">Flip L</string>
     <string name="wheel_test_r">Test R</string>
     <string name="wheel_flip_r">Flip R</string>
+    <string name="robot_connect_first">Connect the robot first (tap the status card on Home).</string>
+    <string name="cal_status_ok">This robot is calibrated.</string>
+    <string name="drive_need_cal">Not calibrated yet, so the wheels won\'t follow tilt and Balance does nothing. Calibrate first.</string>
+    <string name="drive_go_calibrate">Calibrate</string>
     <string name="cal_title">CALIBRATION (ONCE)</string>
     <string name="cal_step1">1. Hold the robot straight up and still. Then tap Next.</string>
     <string name="cal_step2">2. Now slowly tilt it about 20° forward (towards the screen) and hold it there. Then tap Next.</string>

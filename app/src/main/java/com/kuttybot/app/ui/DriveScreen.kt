@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.kuttybot.app.AppViewModel
 import com.kuttybot.app.R
 import com.kuttybot.app.Screen
+import com.kuttybot.app.robot.Conn
 import com.kuttybot.app.robot.Telemetry
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -49,6 +50,7 @@ import kotlin.math.sqrt
 @Composable
 fun DriveScreen(vm: AppViewModel) {
     val t by vm.robot.telem.collectAsState()
+    val conn by vm.robot.conn.collectAsState()
     var knob by remember { mutableStateOf(Offset.Zero) }      // px from centre
     var active by remember { mutableStateOf(false) }
     val density = LocalDensity.current
@@ -83,6 +85,16 @@ fun DriveScreen(vm: AppViewModel) {
             Column(Modifier.weight(1f).border(2.5.dp, Ink, RoundedCornerShape(18.dp)).background(Paper, RoundedCornerShape(18.dp)).padding(10.dp)) {
                 Text(stringResource(R.string.drive_motor), style = T.label)
                 Text("${(t.u * 100).roundToInt()}%", style = T.h2)
+            }
+        }
+
+        // why the wheels might not react: not connected, or not calibrated yet (Balance then does nothing)
+        if (conn != Conn.CONNECTED) {
+            Card(fill = Peach) { Text(stringResource(R.string.robot_connect_first), style = T.bodyBold) }
+        } else if (t.state == Telemetry.NEEDS_CAL) {
+            Card(fill = Peach) {
+                Text(stringResource(R.string.drive_need_cal), style = T.bodyBold)
+                ChunkyButton(stringResource(R.string.drive_go_calibrate), Orange, Modifier.fillMaxWidth()) { vm.screen = Screen.SETTINGS }
             }
         }
 
